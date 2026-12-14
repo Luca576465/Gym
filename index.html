@@ -524,6 +524,16 @@ $('#impF').addEventListener('change',async e=>{
  }catch(err){$('#dSt').textContent='No s\'ha pogut llegir el fitxer.'}
 });
 
+/* ---------- auto-update ---------- */
+{const APPV=2;
+ async function checkUpdate(){
+  if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
+   if(v>APPV&&sessionStorage.getItem('gym-upd')!==String(v)){sessionStorage.setItem('gym-upd',String(v));
+    await Promise.all(['./','index.html','manifest.webmanifest'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{})));location.reload()}}catch(e){}
+ }
+ if(location.protocol.startsWith('http')){checkUpdate();document.addEventListener('visibilitychange',checkUpdate);setInterval(checkUpdate,60000)}}
+
 /* ---------- tabs & render ---------- */
 function tab(k){for(const t of['log','prog','hist']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft()}
 for(const t of['log','prog','hist'])$('#t-'+t).addEventListener('click',()=>tab(t));
