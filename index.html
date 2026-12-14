@@ -197,6 +197,12 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
 .ib:hover{color:var(--ink)}.ib.exD:hover{color:var(--acc)}
 </style>
 <section id="s-hist" hidden>
+ <details id="dades">
+  <summary>Les meves dades</summary>
+  <p class="mut">Les dades es guarden només en aquest dispositiu. Fes-ne una còpia de tant en tant, o fes-la servir per passar-les a un altre mòbil o ordinador.</p>
+  <div class="row"><button class="pri" id="expB">Exporta una còpia</button><button id="impB">Importa una còpia</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
+  <p class="mut" id="dSt" style="margin:8px 0 0"></p>
+ </details>
  <div class="chips" id="hfil" aria-label="Filtra per múscul"></div>
  <div id="hist"></div>
 </section>
@@ -490,6 +496,32 @@ $('#hist').addEventListener('click',async e=>{
  else if(c.contains('del')){pendingDel=id;renderHist()}
  else if(c.contains('delN')){pendingDel=null;renderHist()}
  else if(c.contains('delY')){pendingDel=null;try{await store.del(id)}catch(err){}}
+});
+
+/* ---------- backup ---------- */
+$('#expB').addEventListener('click',async()=>{
+ const data={app:'gym',v:1,exported:new Date().toISOString(),sessions,cat:Object.values(cat)};
+ const name='gym-copia-'+today()+'.json';
+ const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+ try{const f=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});$('#dSt').textContent='Còpia feta: '+sessions.length+' sessions.';return}}
+ catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ $('#dSt').textContent='Còpia descarregada: '+sessions.length+' sessions.';
+});
+$('#impB').addEventListener('click',()=>$('#impF').click());
+$('#impF').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());
+  const ss=(Array.isArray(d?.sessions)?d.sessions:[]).filter(s=>s&&s.id&&s.date&&Array.isArray(s.ex));
+  const cs=(Array.isArray(d?.cat)?d.cat:Object.values(d?.cat||{})).filter(c=>c&&c.n);
+  if(!ss.length&&!cs.length){$('#dSt').textContent='Aquest fitxer no té dades de l\'app.';return}
+  const have=new Set(sessions.map(s=>s.id));let nn=0;
+  for(const c of cs)if(!catOf(c.n))await store.saveEx({...c,id:c.id||slug(c.n),m:c.m||'Altres'});
+  for(const s of ss)if(!have.has(s.id)){await store.save(s);nn++}
+  $('#dSt').textContent=`Importades ${nn} sessions noves${ss.length-nn?` (${ss.length-nn} ja hi eren)`:''}.`;
+ }catch(err){$('#dSt').textContent='No s\'ha pogut llegir el fitxer.'}
 });
 
 /* ---------- tabs & render ---------- */
