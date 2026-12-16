@@ -757,7 +757,7 @@ function renderRut(){
  if(!rutSaved){$('#rutCfg').open=true;$('#rutOut').innerHTML=`<div class='empty'>Tria els dies, el nivell i els músculs i toca <b>Crea la rutina</b>.</div>`;return}
  const c=rutSaved;plan=buildPlan(c);
  const tot=plan.M.reduce((a,m)=>a+m.w,0);
- const wk=WDs.map((w,i)=>{const d=plan.days.find(x=>x.d===i);const ms=d?[...new Set(d.items.map(x=>x.mk))].map(k=>RMk(k)[3]):[];return `<div class='${d?'on':''}'><b>${w}</b>${d?ms.join(' · '):`<span class='mut'>descans</span>`}</div>`}).join('');
+ const wk=WDs.map((w,i)=>{const d=plan.days.find(x=>x.d===i);const ms=d?[...new Set(d.items.map(x=>x.mk))].map(k=>RMk(k)[3]):[];return `<div class='${d?'on':''}'><b>${w}</b>${d?ms.join(' · '):''}</div>`}).join('');
  if(!openD){const td=(new Date().getDay()+6)%7;const nx=plan.days.find(x=>x.d>=td)||plan.days[0];openD=new Set(nx?[nx.d]:[])}
  const dayC=plan.days.map(d=>{const op=openD.has(d.d);return `<div class='ses rday' data-d='${d.d}'><div class='sh'><button class='dT' aria-expanded='${op}'>${CHEV}<span><h3>${WD[d.d]}</h3><small>${[...new Set(d.items.map(x=>x.m))].map(esc).join(' · ')}</small></span></button><span class='mut' style='flex:none;text-align:end'>${d.n} sèries<br>~${Math.round(d.n*3+8)} min</span></div>`+(op?
   d.items.map((it,j)=>`${j===0||d.items[j-1].m!==it.m?`<div class='sm'>${esc(it.m)}</div>`:''}<div class='rx' data-i='${j}'><span>${esc(it.n)}</span><span class='sr'>${it.s} × ${it.lo}–${it.hi}</span><small>${rirOf(it)} · descans ${restOf(it)}<button class='swB' aria-expanded='${openAlt===d.d+'|'+j}'>Canvia</button></small></div>${openAlt===d.d+'|'+j?altPanel(d.d,j,it):''}`).join('')+
@@ -826,7 +826,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=5;
+{const APPV=6;
  $('#ver').textContent='Versió '+APPV;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
