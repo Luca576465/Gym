@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadern de gimnàs</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#18181b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Gym">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#f2f2f2;--mut:#9a9a9a;--line:#2a2a2a;--card:#131313;--band:#0c0c0c;--acc:#e3191f;--acc2:#2b0b0c;--t:255,255,255;--hd:#fff;--hm:#a6a6a6;--sub:#d0d0d0;--hb:rgba(12,12,12,.92)}
+:root{color-scheme:dark;--bg:#18181b;--ink:#f2f2f2;--mut:#a3a3a8;--line:#3a3a40;--card:#26262b;--band:#1f1f23;--acc:#e3191f;--acc2:#3d1517;--t:255,255,255;--hd:#fff;--hm:#a6a6a6;--sub:#d0d0d0;--hb:rgba(31,31,35,.92)}
 :root.light{color-scheme:light;--bg:#f2f2f2;--ink:#141414;--mut:#5e5e5e;--line:#d9d9d9;--card:#fff;--band:#fff;--acc2:#fde3e3;--t:0,0,0;--hd:#141414;--hm:#5e5e5e;--sub:#2a2a2a;--hb:rgba(242,242,242,.9)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body::before,body::after{content:'';position:fixed;z-index:-1;pointer-events:none}
@@ -826,7 +826,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=6;
+{const APPV=7;
  $('#ver').textContent='Versió '+APPV;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
