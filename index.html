@@ -53,8 +53,10 @@ header p{margin:6px 0 18px;color:var(--hm);font-size:15px}
 .weeks i{flex:1;background:rgba(var(--t),.12);border-radius:3px 3px 0 0;min-height:3px}
 .weeks i.on{background:var(--acc)}
 .wl{display:flex;justify-content:space-between;font-size:13px;color:var(--hm);padding-bottom:14px}
-nav{display:flex;gap:4px}
-nav button{background:transparent;color:var(--hm);border-radius:10px 10px 0 0;padding:0 18px}
+nav{display:flex;gap:2px}
+nav button{flex:0 1 auto;background:transparent;color:var(--hm);border-radius:10px 10px 0 0;padding:0 14px;white-space:nowrap}
+@media(max-width:480px){nav{gap:0}nav button{flex:1 1 auto;padding:0 4px;font-size:14px}}
+@media(max-width:330px){nav button{font-size:13px;padding:0 2px}}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 </style>
 <header>
@@ -72,6 +74,7 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
    <button role="tab" id="t-log" aria-selected="true">Entrenament</button>
    <button role="tab" id="t-prog" aria-selected="false">Progrés</button>
    <button role="tab" id="t-hist" aria-selected="false">Historial</button>
+   <button role="tab" id="t-rut" aria-selected="false">Rutina</button>
   </nav>
  </div>
 </header>
@@ -107,6 +110,9 @@ section[hidden]{display:none}
 .toast{background:var(--acc2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
 details{background:var(--card);border-radius:14px;padding:14px;margin:14px 0}
 summary{font-weight:600;cursor:pointer;min-height:28px}
+.recs{display:flex;flex-wrap:wrap;gap:8px}
+.recs button{min-height:38px;font-size:14px;border:1px solid var(--line);background:var(--bg)}
+.recs button:hover{border-color:var(--acc)}
 </style>
 <main class="wrap">
 <section id="s-log">
@@ -122,6 +128,7 @@ summary{font-weight:600;cursor:pointer;min-height:28px}
    <input id="newEx" list="exList" placeholder="2. Exercici, p. ex. Jalon" autocomplete="off" style="flex:2 1 200px" aria-label="Exercici">
    <button class="pri" id="addEx">Afegeix</button>
   </div>
+  <div id="recs"></div>
   <p class="mut" style="margin:8px 0 0">Per canviar un exercici de múscul, escriu-lo amb el múscul correcte i toca Afegeix.</p>
  </details>
  <details id="manBox">
@@ -195,6 +202,26 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
 .mge{justify-content:space-between;flex-wrap:nowrap;background:var(--bg);border-top:1px solid var(--line);padding:2px 2px 2px 44px;font-size:15px;color:var(--sub)}
 .ib{width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;background:transparent;color:var(--mut)}
 .ib:hover{color:var(--ink)}.ib.exD:hover{color:var(--acc)}
+.rf h4{margin:18px 0 8px;font-size:15px;font-family:Inter,sans-serif}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg button{min-height:40px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.tg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tg button[aria-pressed=true] .mut{color:#ffdede}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 4px}
+.wk div{background:var(--card);border-radius:8px;padding:6px 3px;text-align:center;font-size:11px;line-height:1.3;min-height:64px;border-top:3px solid transparent}
+.wk div.on{border-top-color:var(--acc)}
+.wk b{display:block;font:800 14px/1.3 Archivo,sans-serif;margin-bottom:2px}
+.rx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.rx .sr{font:800 17px/1.2 Archivo,sans-serif;text-align:end;white-space:nowrap}
+.rx small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.vt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.vt th,.vt td{padding:7px 4px;border-top:1px solid var(--line);text-align:start;vertical-align:top}.vt th{color:var(--mut);font-weight:600}
+.why{padding-left:20px;font-size:15px}.why li{margin:8px 0}
+.swB{min-height:32px;padding:0 10px;font-size:13px;background:var(--bg);border:1px solid var(--line);margin-left:6px;vertical-align:middle}
+.swB:hover{border-color:var(--acc)}
+.alts{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;margin:2px 0 8px}
+.alts p{margin:6px 0;font-size:13px;color:var(--mut)}
+.alts .tg button{min-height:36px;font-size:14px;background:var(--card)}
+.alts .tg button:hover{border-color:var(--acc)}
 </style>
 <section id="s-hist" hidden>
  <details id="dades">
@@ -203,8 +230,31 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
   <div class="row"><button class="pri" id="expB">Exporta una còpia</button><button id="impB">Importa una còpia</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
   <p class="mut" id="dSt" style="margin:8px 0 0"></p>
  </details>
+ <details id="imp" hidden>
+  <summary>Importa la nota d'iCloud</summary>
+  <p class="mut">Copia tota la nota (músculs com a títol, exercicis amb el pes, i les sèries a sota) i enganxa-la aquí. Els números entre parèntesis es llegeixen com a marques anteriors i l'últim número de cada sèrie com l'actual. Abans de desar res, veuràs com ho ha entès.</p>
+  <textarea id="impTxt" placeholder="ESQUENA&#10;&#10;Jalon 80kg PROVAR 85kg&#10;1ra serie: (8) 9  2na serie: (6) 7&#10;…"></textarea>
+  <div class="row"><button class="pri" id="impGo">Converteix</button><span class="mut" id="impSt"></span></div>
+  <div id="impPrev"></div>
+ </details>
  <div class="chips" id="hfil" aria-label="Filtra per múscul"></div>
  <div id="hist"></div>
+</section>
+<section id="s-rut" hidden>
+ <details id="rutCfg">
+  <summary>Configura la teva rutina</summary>
+  <div class="rf">
+   <h4>Quins dies pots entrenar?</h4><div class="tg" id="rDays"></div>
+   <h4>Quant temps fa que entrenes?</h4><div class="tg" id="rLvl"></div>
+   <h4>Temps per sessió</h4><div class="tg" id="rMin"></div>
+   <h4>Repeticions</h4><div class="tg" id="rReps"></div>
+   <h4>Material</h4><div class="tg" id="rEq"></div>
+   <h4>Músculs a entrenar</h4><div class="tg" id="rMus"></div>
+   <h4>Músculs a prioritzar <span class="mut" style="font-weight:400">(com a màxim 3)</span></h4><div class="tg" id="rPri"></div>
+   <div class="row" style="margin-top:18px"><button class="pri" id="rGo">Crea la rutina</button><span class="mut" id="rSt"></span></div>
+  </div>
+ </details>
+ <div id="rutOut"></div>
 </section>
 </main>
 
@@ -315,7 +365,7 @@ function renderDraft(){
  $('#editing').innerHTML=draft.id?`<div class="toast">Estàs editant la sessió del ${esc(fdate(draft.date))}.</div>`:'';
  showSave();
  if(!Object.keys(cat).length&&!draft.ex.length)$('#addBox').open=true;
- if(!draft.ex.length){$('#draft').innerHTML=Object.keys(cat).length?'':`<div class="empty" style="margin-top:18px">Afegeix el primer exercici a sota.<br>Després només hauràs de triar el múscul del dia.</div>`;return}
+ if(!draft.ex.length){$('#draft').innerHTML=Object.keys(cat).length?'':`<div class="empty" style="margin-top:18px">Afegeix el primer exercici a sota, o importa una còpia a Historial › Les meves dades.<br>Després només hauràs de triar el múscul del dia.</div>`;return}
  const groups=[];for(const [i,e] of draft.ex.entries()){const m=muscleOf(e.n);let g=groups.find(x=>norm(x.m)===norm(m));if(!g)groups.push(g={m,items:[]});g.items.push([i,e])}
  $('#draft').innerHTML=groups.map(g=>{const gk=norm(g.m),f=folded(gk);const done=g.items.filter(([i,e])=>e.s.some(t=>num(t.r)>0)).length;
   const head=`<div class="mh" data-g="${esc(gk)}"><button class="fold" aria-expanded="${!f}">${CHEV}<b>${esc(g.m)}</b><span>${g.items.length} ${g.items.length===1?'exercici':'exercicis'}${done?` · ${done} fets`:''}</span></button>${pendG===gk?`<button class="gY pri" style="min-height:38px">Treu-los</button><button class="gN" style="min-height:38px">No</button>`:I('gD',BIN,'Treu aquest múscul de la sessió')}</div>`;
@@ -323,6 +373,7 @@ function renderDraft(){
   const p=lastOf(e.n,draft.id),c=catOf(e.n);
   return `<div class="ex" data-i="${i}">
    <div class="row"><h3>${esc(e.n)}</h3><button class="x rmEx" style="font-size:14px">Treu</button></div>
+   ${e.p?`<div class="prev" style="color:var(--ink);margin-bottom:0">Pla: ${esc(e.p)}</div>`:''}
    <div class="prev">${p?`Última vegada (${esc(sdate(p.date))}): ${p.e.s.map(t=>esc(fmt(num(t.w)))+'kg × '+esc(t.r)).join(' · ')}`:'Encara sense marques'}</div>
    <input class="goal" value="${esc(c?.goal||'')}" placeholder="Objectiu (p. ex. provar 85kg)" aria-label="Objectiu per a ${esc(e.n)}">
    <div class="lab"><span>Sèrie</span><span>kg</span><span></span><span>reps</span><span></span></div>
@@ -344,19 +395,42 @@ $('#draft').addEventListener('click',e=>{const hd=e.target.closest('.mh');if(!hd
  else if(c.contains('gY')){pendG=null;draft.ex=draft.ex.filter(d=>norm(muscleOf(d.n))!==k);setFold(k,false)}
  else return;
  keepDraft();renderDraft()});
-$('#addEx').addEventListener('click',async()=>{
- const n=$('#newEx').value.trim();if(!n)return;const c=catOf(n);const name=c?c.n:n;
+async function addExercise(n,keepM){
+ n=String(n||'').trim();if(!n)return;const c=catOf(n);const name=c?c.n:n;
  const m=$('#newM').value.trim()?cap($('#newM').value):c?.m;
  if(!c||($('#newM').value.trim()&&norm(m)!==norm(c.m)))await ensureEx(name,m||'Altres');
  if(!draft.ex.some(d=>norm(d.n)===norm(name)))draft.ex.push(newEntry(name));
- $('#newEx').value='';$('#newM').value='';fillEx();keepDraft();renderDraft();
-});
+ $('#newEx').value='';if(!keepM)$('#newM').value='';fillEx();keepDraft();renderDraft();
+}
+$('#addEx').addEventListener('click',()=>addExercise($('#newEx').value));
+/* exercicis recomanats per a hipertròfia, per múscul */
+const REC=[
+ [['pit','pecho','pectoral','pectorals'],['Press banca','Press inclinat amb manuelles','Press inclinat a màquina','Press pla amb manuelles','Contractor (pec deck)','Obertures a politja (crossover)','Fons a paral·leles']],
+ [['esquena','espalda','dorsal','dorsals'],['Jalon','Dominades','Rem amb barra','Rem amb manuella','Rem a politja baixa (gironda)','Rem a màquina','Pullover a politja']],
+ [['cames','cama','piernas','pierna'],['Sentadilla','Premsa','Hack squat','Extensió de quàdriceps','Curl femoral estirat','Curl femoral assegut','Pes mort romanès','Hip thrust','Gambes búlgares','Bessons dret']],
+ [['quadriceps','quads'],['Sentadilla','Hack squat','Premsa','Extensió de quàdriceps','Gambes búlgares']],
+ [['isquios','isquiotibials','isquiotibiales','femoral','femorals'],['Curl femoral estirat','Curl femoral assegut','Pes mort romanès','Good morning']],
+ [['glutis','gluti','gluteos','gluteo','cul'],['Hip thrust','Pes mort romanès','Gambes búlgares','Abducció a màquina','Patada de gluti a politja']],
+ [['bessons','gemelos','panxells'],['Bessons dret','Bessons assegut','Bessons a la premsa']],
+ [['biceps'],['Curl amb barra','Curl amb manuelles','Curl inclinat amb manuelles','Curl martell','Curl predicador (Scott)','Curl a politja','Curl concentrat']],
+ [['triceps'],['Extensió a politja amb corda','Extensió per sobre del cap a politja','Press francès','Press banca agafada estreta','Fons a paral·leles','Patada a politja']],
+ [['espatlles','espatlla','hombros','hombro','deltoides','deltoide'],['Press militar','Press amb manuelles assegut','Elevacions laterals','Elevacions laterals a politja','Ocells (deltoide posterior)','Face pull','Contractor invers']],
+ [['trapezi','trapecio','trapezis'],['Encongiments amb manuelles','Encongiments amb barra','Rem a la barbeta']],
+ [['abdominals','abdominal','abdomen','abs','abdominales','core'],['Crunch a politja','Elevació de cames penjat','Crunch a màquina','Roda abdominal','Elevació de cames a la cadira romana']],
+ [['avantbrac','avantbracos','antebrazo','antebrazos'],['Curl de canell','Curl de canell invers','Curl invers amb barra','Passeig del granger']],
+ [['coll','cuello'],['Flexió de coll amb disc','Extensió de coll amb disc','Flexió lateral de coll','Encongiments amb manuelles']]
+];
+const mkey=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
+const recFor=m=>{const k=mkey(m);const r=REC.find(([a])=>a.includes(k));return r?r[1]:[]};
 function fillEx(){
- const m=norm($('#newM').value);
+ const mv=$('#newM').value.trim(),m=norm(mv);
  const all=[...new Set([...Object.values(cat).map(e=>e.n),...exNames().map(x=>x.n)])];
  const of=m?all.filter(n=>norm(muscleOf(n))===m):[];
- $('#exList').innerHTML=(of.length?of:all).map(n=>`<option value="${esc(n)}">`).join('');
+ const rec=m?recFor(mv).filter(r=>!all.some(n=>norm(n)===norm(r))):[];
+ $('#exList').innerHTML=[...(of.length||rec.length?of:all),...rec].map(n=>`<option value="${esc(n)}">`).join('');
+ $('#recs').innerHTML=rec.length?`<p class="mut" style="margin:12px 0 6px">Recomanats per a hipertròfia de ${esc(cap(mv))} · toca'n un per afegir-lo</p><div class="recs">${rec.map(n=>`<button data-r="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:'';
 }
+$('#recs').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)addExercise(b.dataset.r,true)});
 $('#newM').addEventListener('input',fillEx);
 $('#newEx').addEventListener('change',()=>{const c=catOf($('#newEx').value);if(c&&!$('#newM').value)$('#newM').value=c.m});
 $('#date').addEventListener('change',e=>{draft.date=e.target.value||today();keepDraft()});
@@ -498,9 +572,229 @@ $('#hist').addEventListener('click',async e=>{
  else if(c.contains('delY')){pendingDel=null;try{await store.del(id)}catch(err){}}
 });
 
+/* ---------- import ---------- */
+let imp=null;
+const PROMPT=`Ets un analitzador de notes de gimnàs. Format de la nota:
+- Un títol en una línia sola (sovint en MAJÚSCULES) és el MÚSCUL (p. ex. ESQUENA, PIT, CAMES).
+- A sota, cada exercici: nom + pes habitual ("Jalon 80kg"). Pot portar un objectiu com "PROVAR 85kg" i notes com "pr banda" (= per banda).
+- A la línia següent, les sèries: "1ra serie: ... 2na serie: ...". Dins de cada sèrie hi ha números de repeticions en ordre cronològic d'esquerra a dreta: els que van entre parèntesis (x), dobles parèntesis ((x)) o dins [[ ]] són intents anteriors; l'últim número fora de parèntesis és el més recent. "amb 80kg" indica el pes d'aquells intents; si no n'hi ha, és el pes de l'exercici.
+- Una sèrie buida vol dir que encara no hi ha dades.
+Retorna NOMÉS JSON: {"exercises":[{"muscle":"Esquena","name":"Jalon","weight":80,"goal":"provar 85kg","note":"","sets":[{"history":[{"reps":8,"weight":80},{"reps":9,"weight":80},{"reps":7,"weight":80}]}]}]}
+"history" va del més antic al més recent. Si una sèrie és buida, "history":[]. Muscle i name amb la primera lletra en majúscula i la resta tal com estan. No inventis números.
+
+NOTA:
+`;
+$('#impGo').addEventListener('click',async()=>{
+ const txt=$('#impTxt').value.trim();if(!txt){$('#impSt').textContent='Primer enganxa el text.';return}
+ const sample=typeof claude!=='undefined'?await claude.use('sample'):null;
+ if(!sample){$('#impSt').textContent='La conversió automàtica no està disponible aquí.';return}
+ $('#impSt').textContent='Llegint la nota…';$('#impGo').disabled=true;
+ try{
+  const v=await sample.json(PROMPT+txt,{modelTier:'default'});
+  const exs=(Array.isArray(v?.exercises)?v.exercises:[]).filter(e=>e&&e.name).map(e=>({m:cap(e.muscle||'Altres'),n:String(e.name).trim().slice(0,60),w:num(e.weight),goal:String(e.goal||'').slice(0,80),note:String(e.note||'').slice(0,80),sets:(Array.isArray(e.sets)?e.sets:[]).map(s=>(Array.isArray(s?.history)?s.history:[]).map(h=>({w:num(h.weight)||num(e.weight),r:num(h.reps)})).filter(h=>h.r>0))}));
+  if(!exs.length){$('#impSt').textContent='No he trobat cap exercici al text.';$('#impPrev').innerHTML='';return}
+  imp=exs;$('#impSt').textContent='';renderImp();
+ }catch(err){$('#impSt').textContent=err?.code==='not_granted'?'No s\'ha donat permís per a la conversió.':'No s\'ha pogut llegir. Prova amb un tros més curt (un múscul).'}
+ finally{$('#impGo').disabled=false}
+});
+function renderImp(){
+ const ms=[...new Set(imp.map(e=>e.m))];
+ const depth=Math.max(0,...imp.flatMap(e=>e.sets.map(s=>s.length)));
+ $('#impPrev').innerHTML=`<div class="pv">${ms.map(m=>`<h4>${esc(m)}</h4>`+imp.filter(e=>e.m===m).map(e=>`<p><b>${esc(e.n)}</b> ${e.w?esc(fmt(e.w))+'kg':''}${e.note?' '+esc(e.note):''}${e.goal?` · <span style="color:var(--acc)">objectiu: ${esc(e.goal)}</span>`:''}<br>${e.sets.map((s,i)=>`S${i+1}: ${s.length?s.map(h=>esc(h.r)).join(' → '):'—'}`).join(' &nbsp; ')}</p>`).join('')).join('')}</div>
+  <label style="display:block;max-width:260px;margin-top:12px"><span class="mut">Data de les marques actuals</span><input type="date" id="impDate" value="${today()}"></label>
+  ${depth>1?`<label class="row" style="margin:10px 0;flex-wrap:nowrap"><input type="checkbox" id="impOld" checked style="width:22px;min-height:22px;flex:none"><span>Desa també les marques anteriors (entre parèntesis) com a sessions prèvies, una setmana abans cadascuna. Les dates seran aproximades.</span></label>`:''}
+  <div class="row"><button class="pri" id="impOk">Importa</button><button id="impNo">Cancel·la</button></div>`;
+}
+$('#impPrev').addEventListener('click',async e=>{
+ if(e.target.id==='impNo'){imp=null;$('#impPrev').innerHTML=''}
+ if(e.target.id!=='impOk'||!imp)return;
+ e.target.disabled=true;
+ const d0=pd($('#impDate').value||today());const old=$('#impOld')?.checked;
+ const depth=old?Math.max(1,...imp.flatMap(e=>e.sets.map(s=>s.length))):1;
+ let o=Date.now(),ns=0;
+ try{
+  for(const x of imp)await ensureEx(x.n,x.m,{goal:x.goal,w:x.w,o:catOf(x.n)?.o||o++});
+  for(let k=0;k<depth;k++){
+   const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-7*k);
+   const ex=imp.map(x=>({n:catOf(x.n).n,m:x.m,s:x.sets.map(s=>s[s.length-1-k]).filter(Boolean)})).filter(x=>x.s.length);
+   if(ex.length){await store.save({id:uid(),date:ymd(d),ex,t:Date.now()});ns++}
+  }
+  $('#impPrev').innerHTML=`<div class="toast">Importats ${imp.length} exercicis i ${ns} sessions. A Entrenament ja pots triar el múscul del dia.</div>`;$('#impTxt').value='';imp=null;
+ }catch(err){$('#impPrev').insertAdjacentHTML('beforeend','<div class="toast">Alguna cosa no s\'ha pogut desar. Torna-ho a provar.</div>');e.target.disabled=false}
+});
+
+/* ---------- routine generator ---------- */
+const WD=['Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte','Diumenge'];
+const WDs=['Dl','Dt','Dc','Dj','Dv','Ds','Dg'];
+const RM=[['cames','Cames','L','Cam'],['esquena','Esquena','B','Esq'],['pit','Pit','B','Pit'],['glutis','Glutis','B','Glu'],['espatlles','Espatlles','B','Esp'],['triceps','Tríceps','A','Trí'],['biceps','Bíceps','A','Bí'],['bessons','Bessons','S','Bes'],['trapezi','Trapezi','S','Trap'],['avantbrac','Avantbraç','S','Avb'],['coll','Coll','S','Coll'],['abdominals','Abdominals','S','Abd']];
+const RMk=k=>RM.find(r=>r[0]===k);
+const RMi=k=>RM.findIndex(r=>r[0]===k);
+const EXM={'Press banca':['B',6,10,'C'],'Press pla amb manuelles':['M',8,12,'C'],'Press inclinat amb manuelles':['M',8,12,'C'],'Press inclinat a màquina':['Q',8,12,'C'],'Obertures a politja (crossover)':['P',10,15,'I'],'Contractor (pec deck)':['Q',10,15,'I'],'Obertures amb manuelles':['M',10,15,'I'],
+'Jalon':['P',8,12,'C'],'Dominades':['C',6,12,'C'],'Rem a politja baixa (gironda)':['P',8,12,'C'],'Rem amb manuella':['M',8,12,'C'],'Rem amb barra':['B',6,10,'C'],'Rem a màquina':['Q',8,12,'C'],'Pullover a politja':['P',10,15,'I'],'Pullover amb manuella':['M',10,15,'I'],
+'Elevacions laterals a politja':['P',12,20,'I'],'Elevacions laterals':['M',12,20,'I'],'Ocells (deltoide posterior)':['M',12,20,'I'],'Face pull':['P',12,20,'I'],'Contractor invers':['Q',12,20,'I'],'Press militar':['B',6,10,'C'],'Press amb manuelles assegut':['M',8,12,'C'],
+'Curl inclinat amb manuelles':['M',8,12,'I'],'Curl amb barra':['B',8,12,'I'],'Curl predicador (Scott)':['Q',8,12,'I'],'Curl a politja':['P',10,15,'I'],'Curl concentrat':['M',10,15,'I'],'Curl martell':['M',8,12,'I'],
+'Extensió per sobre del cap a politja':['P',10,15,'I'],'Extensió per sobre del cap amb manuella':['M',10,15,'I'],'Press francès':['B',8,12,'I'],'Extensió a politja amb corda':['P',10,15,'I'],'Press banca agafada estreta':['B',6,10,'C'],'Fons a paral·leles':['C',6,12,'C'],
+'Sentadilla':['B',6,10,'C'],'Hack squat':['Q',8,12,'C'],'Premsa':['Q',8,12,'C'],'Pes mort romanès':['B',6,10,'C'],'Curl femoral assegut':['Q',10,15,'I'],'Curl femoral estirat':['Q',10,15,'I'],'Curl nòrdic':['C',5,10,'I'],'Extensió de quàdriceps':['Q',10,15,'I'],'Gambes búlgares':['M',8,12,'C'],
+'Hip thrust':['B',8,12,'C'],'Abducció a màquina':['Q',12,20,'I'],'Patada de gluti a politja':['P',12,15,'I'],
+'Bessons dret':['Q',8,15,'I'],'Bessons a la premsa':['Q',10,15,'I'],'Bessons dret amb manuella':['M',10,15,'I'],'Bessons assegut':['Q',12,20,'I'],
+'Encongiments amb manuelles':['M',10,15,'I'],'Encongiments amb barra':['B',10,15,'I'],'Encongiments a màquina':['Q',10,15,'I'],
+'Curl de canell':['M',12,20,'I'],'Curl de canell invers':['M',12,20,'I'],'Curl invers amb barra':['B',10,15,'I'],
+'Flexió de coll amb disc':['C',15,25,'I'],'Extensió de coll amb disc':['C',15,25,'I'],'Flexió lateral de coll':['C',15,25,'I'],
+'Crunch a politja':['P',10,15,'I'],'Crunch a màquina':['Q',10,15,'I'],'Crunch amb disc':['C',10,20,'I'],'Elevació de cames penjat':['C',8,15,'I'],'Elevació de cames a la cadira romana':['C',10,15,'I'],'Roda abdominal':['C',6,12,'I'],'Press banca a màquina':['Q',8,12,'C'],'Press inclinat amb barra':['B',6,10,'C'],'Jalon agafada neutra':['P',8,12,'C'],'Dominades assistides a màquina':['Q',6,12,'C'],'Rem en T':['B',8,12,'C'],'Elevacions laterals a màquina':['Q',12,20,'I'],'Press d’espatlles a màquina':['Q',8,12,'C'],'Extensió a politja amb barra':['P',10,15,'I'],'Curl Bayesian a politja':['P',10,15,'I'],'Sentadilla a la Smith':['Q',6,10,'C'],'Pèndol (pendulum squat)':['Q',8,12,'C'],'Curl femoral de peu':['Q',10,15,'I'],'Hip thrust a màquina':['Q',8,12,'C'],'Bessons a la Smith':['Q',10,15,'I'],'Encongiments a la Smith':['Q',10,15,'I']};
+const ALTX={pit:[['Press banca a màquina'],['Press inclinat amb barra'],[]],esquena:[['Jalon agafada neutra','Dominades assistides a màquina'],['Rem en T'],[]],espatlles:[['Elevacions laterals a màquina'],[],['Press d’espatlles a màquina']],triceps:[[],['Extensió a politja amb barra'],[]],biceps:[['Curl Bayesian a politja'],[],[]],cames:[['Sentadilla a la Smith','Pèndol (pendulum squat)'],['Curl femoral de peu'],[],[]],glutis:[['Hip thrust a màquina'],[],[]],bessons:[['Bessons a la Smith'],[]],trapezi:[['Encongiments a la Smith'],[]]};
+const SL={pit:[['Press banca','Press pla amb manuelles'],['Press inclinat amb manuelles','Press inclinat a màquina'],['Obertures a politja (crossover)','Contractor (pec deck)','Obertures amb manuelles']],
+esquena:[['Jalon','Dominades'],['Rem a politja baixa (gironda)','Rem amb manuella','Rem a màquina','Rem amb barra'],['Pullover a politja','Pullover amb manuella']],
+espatlles:[['Elevacions laterals a politja','Elevacions laterals'],['Ocells (deltoide posterior)','Face pull','Contractor invers'],['Press amb manuelles assegut','Press militar']],
+triceps:[['Extensió per sobre del cap a politja','Extensió per sobre del cap amb manuella','Press francès'],['Extensió a politja amb corda','Press banca agafada estreta'],['Fons a paral·leles']],
+biceps:[['Curl inclinat amb manuelles','Curl amb barra'],['Curl predicador (Scott)','Curl a politja','Curl concentrat'],['Curl martell']],
+cames:[['Sentadilla','Hack squat','Premsa'],['Curl femoral assegut','Curl femoral estirat','Curl nòrdic'],['Extensió de quàdriceps','Gambes búlgares'],['Pes mort romanès']],
+glutis:[['Hip thrust'],['Abducció a màquina','Gambes búlgares'],['Patada de gluti a politja','Pes mort romanès']],
+bessons:[['Bessons dret','Bessons a la premsa','Bessons dret amb manuella'],['Bessons assegut']],
+trapezi:[['Encongiments amb manuelles','Encongiments amb barra'],['Encongiments a màquina','Encongiments amb barra']],
+avantbrac:[['Curl de canell'],['Curl de canell invers','Curl invers amb barra']],
+coll:[['Flexió de coll amb disc'],['Extensió de coll amb disc'],['Flexió lateral de coll']],
+abdominals:[['Crunch a politja','Crunch a màquina','Crunch amb disc'],['Elevació de cames penjat','Elevació de cames a la cadira romana'],['Roda abdominal']]};
+const GRP=[['pit','espatlles','triceps'],['esquena','biceps','avantbrac','trapezi'],['cames','glutis','bessons']];
+const syn=(a,b)=>GRP.some(g=>g.includes(a)&&g.includes(b));
+const IND={triceps:[['pit',.3],['espatlles',.15]],espatlles:[['pit',.15]],biceps:[['esquena',.3]],avantbrac:[['esquena',.2]],trapezi:[['esquena',.2]],glutis:[['cames',.4]]};
+const rel=(a,b)=>(IND[a]||[]).some(x=>x[0]===b)||(IND[b]||[]).some(x=>x[0]===a)||a===b;
+const split=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0));
+function combos(a,k){const o=[];const go=(s,c)=>{if(c.length===k){o.push(c);return}for(let i=s;i<a.length;i++)go(i+1,c.concat(a[i]))};go(0,[]);return o}
+const gaps=c=>c.length<2?[7]:c.map((d,i)=>i===c.length-1?c[0]+7-d:c[i+1]-d);
+const LV=[['Principiant','menys d’1 any'],['Intermedi','1–3 anys'],['Avançat','més de 3 anys']];
+const restOf=it=>it.r||(it.c?'2–3 min':'1,5–2 min');
+const SMK=['bessons','avantbrac','trapezi','abdominals'];
+const SMX=['Elevacions laterals a politja','Elevacions laterals','Elevacions laterals a màquina','Ocells (deltoide posterior)','Face pull','Contractor invers','Abducció a màquina','Patada de gluti a politja'];
+const rirOf=it=>it.c?'RIR 1–2':'RIR 0–1';
+function buildPlan(c){
+ const days=[...c.days].sort((a,b)=>a-b),warn=[],L=c.lvl;
+ const per=Math.max(10,Math.round((c.min-8)/3));
+ const base={B:[8,11,13],A:[8,11,13],L:[13,18,21],S:[6,8,10]},bon={B:[3,5,6],A:[3,5,6],L:[4,6,8],S:[3,4,4]};
+ const cap={B:8,A:6,L:12,S:6},mn={B:6,A:4,L:8,S:4};
+ const M={};
+ for(const [k,n,t] of RM)if(c.mus.includes(k)){const pr=c.pri.includes(k);M[k]={k,n,t,pr,w:base[t][L]+(pr?bon[t][L]:0),ind:0,ses:[]}}
+ for(const k in IND)if(M[k]){let ind=0;for(const [p,f] of IND[k])if(M[p])ind+=f*M[p].w;M[k].ind=Math.round(ind);M[k].w=Math.max(mn[M[k].t],Math.round(M[k].w-ind))}
+ const all=Object.values(M),tot=()=>all.reduce((a,m)=>a+m.w,0),budget=Math.round(per*days.length*1.08);
+ if(tot()>budget){let cut=false;while(tot()>budget){let pool=all.filter(m=>!m.pr&&m.w>mn[m.t]);if(!pool.length)pool=all.filter(m=>m.w>mn[m.t]);if(!pool.length)break;pool.sort((a,b)=>b.w/base[b.t][L]-a.w/base[a.t][L]);pool[0].w--;cut=true}
+  if(cut)warn.push(`Amb ${days.length} ${days.length===1?'dia':'dies'} de ${c.min} min no hi caben totes les sèries ideals, així que he retallat primer els músculs no prioritaris.`+(tot()>budget?' Tot i així, les sessions sortiran llargues: afegeix un dia o treu algun múscul.':''))}
+ const load={};for(const d of days)load[d]={n:0,m:[]};
+ const ord=[...all].sort((a,b)=>(b.pr-a.pr)||(b.w-a.w));
+ for(const m of ord){
+  let f=Math.min(Math.max(Math.ceil(m.w/cap[m.t]),m.w>=6?2:1),days.length,4);
+  while(f>1&&!combos(days,f).some(cb=>gaps(cb).every(g=>g>=2)))f--;
+  let best=null,bs=Infinity;
+  for(const fc of f>1?[f,f-1]:[f]){const w=Math.min(m.w,fc*(cap[m.t]+2)),ps=split(w,fc);
+   for(const cb of combos(days,fc)){const gp=gaps(cb);let s=(m.w-w)*(m.pr?14:8)+(f-fc)*12+(gp.some(g=>g<2)?500:0);if(fc>1)for(const g of gp)s+=(g-7/fc)**2;
+    cb.forEach((d,i)=>{const nl=load[d].n+ps[i];s+=Math.max(0,nl-per)*20+nl*.6;for(const o of load[d].m)if(syn(m.k,o))s-=4;
+     for(const nd of [(d+6)%7,(d+1)%7])if(load[nd])for(const o of load[nd].m)if(rel(m.k,o))s+=3});
+    if(s<bs){bs=s;best={cb,ps,w}}}}
+  if(best.w<m.w)warn.push(`${m.n}: amb els dies triats només el pots fer ${best.cb.length===1?'1 cop':best.cb.length+' cops'} a la setmana${days.length>best.cb.length?' sense repetir-lo en dies seguits o sobrecarregar una sessió':''} i, com que més de ${cap[m.t]+2} sèries seguides d’un múscul aporten molt poc, es queda en ${best.w} sèries setmanals.`);
+  m.w=best.w;best.cb.forEach((d,i)=>{load[d].n+=best.ps[i];load[d].m.push(m.k);m.ses.push({d,s:best.ps[i],i})});
+ }
+ const out=days.map(d=>{const used=new Set(),items=[];
+  const ms=ord.filter(m=>m.ses.some(x=>x.d===d)).sort((a,b)=>(b.pr-a.pr)||(RMi(a.k)-RMi(b.k)));
+  for(const m of ms){const se=m.ses.find(x=>x.d===d);items.push(...pickEx(m,se.s,se.i,c.eq,used,!!M.pit,c.sw||{},c.reps))}
+  return{d,items,n:items.reduce((a,x)=>a+x.s,0)}}).filter(x=>x.items.length);
+ return{days:out,M:[...all].sort((a,b)=>RMi(a.k)-RMi(b.k)),warn,per}
+}
+function pickEx(m,s,i,eq,used,hasPit,sw,mode){
+ const k=m.k,nEx=k==='cames'?(s<=4?2:s<=7?3:4):(s<=3?1:s<=6?2:3);
+ const ord=k==='espatlles'&&!hasPit?[2,0,1]:SL[k].map((_,j)=>j);
+ const picks=[];
+ for(const j of ord){if(picks.length>=nEx)break;const ok=[...new Set(SL[k][j].filter(n=>eq==='full'||'BMC'.includes(EXM[n][0])).map(n=>sw[n]||n))].filter(n=>EXM[n]&&!used.has(n));if(!ok.length)continue;const n=ok[i%ok.length];used.add(n);picks.push([n,j])}
+ const sp=split(s,picks.length);
+ const hv=mode==='heavy'&&k!=='coll';
+ return picks.map(([n,j],x)=>{const sm=SMK.includes(k)||SMX.includes(n),c=EXM[n][3]==='C';return{n,sl:j,m:m.n,mk:k,s:sp[x],lo:hv?(sm?8:5):EXM[n][1],hi:hv?(sm?12:8):EXM[n][2],c,r:hv?(c?'3 min':sm?'1,5–2 min':'2 min'):''}})
+}
+function altPanel(d,j,it){const eq=rutSaved.eq,okEq=n=>eq==='full'||'BMC'.includes(EXM[n][0]);const day=plan.days.find(x=>x.d===d);const inDay=new Set(day.items.map(x=>x.n));const k=it.mk,ax=ALTX[k]||[];
+ const sim=[...new Set([...SL[k][it.sl],...(ax[it.sl]||[])])].filter(n=>!inDay.has(n)&&okEq(n));
+ const oth=[...new Set([...SL[k].flat(),...ax.flat()])].filter(n=>!inDay.has(n)&&!sim.includes(n)&&okEq(n));
+ const ch=l=>l.map(n=>`<button data-n='${esc(n)}'>${esc(n)}${rutSaved.reps==='heavy'?'':` <span class='mut' style='font-size:12px'>${EXM[n][1]}–${EXM[n][2]}</span>`}</button>`).join('');
+ return `<div class='alts' data-d='${d}' data-i='${j}'>${sim.length?`<p>Opcions similars a ${esc(it.n)}:</p><div class='tg'>${ch(sim)}</div>`:''}${oth.length?`<p>Altres exercicis de ${esc(it.m.toLowerCase())}:</p><div class='tg'>${ch(oth)}</div>`:''}${!sim.length&&!oth.length?`<p>No hi ha alternatives amb el material triat.</p>`:''}<p style='margin-top:10px'>El canvi s’aplica a tota la rutina. <button class='altX swB'>Tanca</button></p></div>`}
+async function swapEx(y,z){const sw={...(rutSaved.sw||{})};delete sw[z];for(const k in sw)if(sw[k]===y)sw[k]=z;sw[y]=z;for(const k in sw)if(sw[k]===k)delete sw[k];
+ rutSaved={...rutSaved,sw};if(rc&&rcDirty)rc.sw=sw;else rc=null;openAlt=null;renderRut();
+ try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){}}
+const DEF={days:[0,1,3,4],lvl:1,min:60,eq:'full',mus:['pit','esquena','espatlles','cames','biceps','triceps','abdominals'],pri:[]};
+let rutSaved=null,rc=null,rcDirty=false,plan=null,openAlt=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const mName=n=>{const m=muscles().find(x=>norm(x.m)===norm(n));return m?m.m:n};
+const TG=(id,items,on)=>{$(id).innerHTML=items.map(([v,l,sub])=>`<button data-v='${v}' aria-pressed='${on(String(v))}'>${l}${sub?` <span class='mut' style='font-size:12px'>${sub}</span>`:''}</button>`).join('')};
+function renderRutForm(){
+ if(!rc)rc=clone(rutSaved||DEF);
+ TG('#rDays',WDs.map((w,i)=>[i,w]),v=>rc.days.includes(+v));
+ TG('#rLvl',LV.map((l,i)=>[i,l[0],l[1]]),v=>rc.lvl===+v);
+ TG('#rMin',[45,60,75,90].map(x=>[x,x+' min']),v=>rc.min===+v);
+ TG('#rReps',[['bal','Equilibrat','6–15 reps'],['heavy','Més pes','5–8 reps']],v=>(rc.reps||'bal')===v);
+ TG('#rEq',[['full','Gimnàs complet'],['basic','Només barres, manuelles i banc']],v=>rc.eq===v);
+ TG('#rMus',RM.map(r=>[r[0],r[1]]),v=>rc.mus.includes(v));
+ rc.pri=rc.pri.filter(p=>rc.mus.includes(p));
+ TG('#rPri',RM.filter(r=>rc.mus.includes(r[0])).map(r=>[r[0],r[1]]),v=>rc.pri.includes(v));
+}
+const WHY=`<ul class='why'>
+<li><b>El volum setmanal és el que més compta.</b> Com més sèries efectives fas per múscul a la setmana, més creixes, però cada sèrie de més aporta una mica menys que l’anterior (Pelland et al., 2026, <i>Sports Medicine</i>, 67 estudis). Punt de partida: unes 8 sèries setmanals per múscul si ets principiant, 11 si ets intermedi i 13 si ets avançat, i entre 3 i 6 més per als músculs prioritaris. Cames en porta més perquè inclou quàdriceps i isquios.</li>
+<li><b>La freqüència només serveix per repartir aquest volum.</b> Amb les mateixes sèries totals, entrenar un múscul 1, 2 o 3 cops per setmana dona pràcticament la mateixa hipertròfia (Schoenfeld et al., 2019; Pelland et al., 2026). El que sí té un límit és cada sessió: a partir d’unes 11 sèries d’un mateix múscul en un dia, les de més aporten molt poc (Remmert et al., 2025). Per això l’app divideix un múscul en més dies només quan les sèries no hi caben bé, i a partir de 6 sèries el fa 2 cops per tenir sèries més fresques i de més qualitat. No et farà fer 3 o 4 cops un múscul si no ho necessita.</li>
+<li><b>Mai el mateix múscul dos dies seguits</b>, perquè tingui com a mínim 48 h per recuperar-se.</li>
+<li><b>Les sèries indirectes compten la meitat.</b> El press de pit també treballa el tríceps i la part davantera de l’espatlla, els rems i el jalon el bíceps i la sentadilla el gluti. L’app ho té en compte i et posa menys sèries directes d’aquests músculs.</li>
+<li><b>Repeticions.</b> Entre unes 5 i 30 repeticions es creix de manera semblant si la sèrie acaba a prop del fallo (Schoenfeld et al., 2017; Lopez et al., 2021). L’app fa servir 6–10 en els multiarticulars pesats, 8–15 en els aïllats i 12–20 en laterals, bessons, avantbraç i coll, on amb poques reps costa mantenir la tècnica. Si tries <b>Més pes</b>, gairebé tot passa a 5–8 reps: no fa créixer més, però tampoc menys, i hi guanyes força. A canvi, descansa més (uns 3 min en els multiarticulars). Laterals, ocells, bessons, avantbraç, trapezi i abdominals es queden a 8–12, perquè amb menys reps els salts de pes són massa grans per progressar bé, i el coll es queda a 15–25 per seguretat.</li>
+<li><b>A prop del fallo, sense passar-se.</b> Com més a prop del fallo acaba la sèrie, més hipertròfia (Robinson et al., 2024). Però arribar al fallo total o quedar-se a 1–2 repeticions dona un creixement semblant, i el fallo cansa més (Refalo et al., 2024). El RIR són les repeticions que encara podries fer: 1–2 en els multiarticulars i 0–1 en els aïllats.</li>
+<li><b>Descansa prou.</b> Descansar més d’un minut entre sèries dona una mica més d’hipertròfia, i a partir d’uns 90 segons ja no es veuen diferències clares (Singer et al., 2024). En els multiarticulars pesats, 2–3 minuts et permeten fer més repeticions a la sèrie següent.</li>
+<li><b>Exercicis que estiren el múscul.</b> Treballar el múscul en posicions allargades sembla fer-lo créixer més (Wolf et al., 2023; Maeo et al., 2023). Per això hi surten el curl inclinat, l’extensió de tríceps per sobre del cap, el curl femoral assegut o les obertures a politja. Fes sempre el recorregut complet i baixa el pes controlat.</li>
+</ul>
+<p class='mut'>Les sèries recomanades són un punt de partida basat en mitjanes. Si un múscul no progressa en 4–6 setmanes i et recuperes bé, afegeix-li 2 sèries setmanals.</p>`;
+const PROG=`<ol class='why'>
+<li><b>Doble progressió.</b> Cada exercici té un rang de repeticions (per exemple, 8–12). Tria un pes amb què arribis a la part baixa del rang amb el RIR indicat, i cada setmana intenta fer alguna repetició més.</li>
+<li>Quan arribis a la part alta del rang en totes les sèries, puja el mínim pes possible i torna a començar per la part baixa.</li>
+<li>A la pestanya Progrés pots veure si l’1RM estimat puja. Si un exercici porta 3 setmanes estancat, canvia’l per un altre del mateix múscul.</li>
+<li>Si ets principiant, les primeres 2–3 setmanes queda’t a 2–3 RIR per aprendre bé la tècnica.</li>
+<li>Si acumules molta fatiga i rendeixes menys diverses sessions seguides, fes una setmana amb la meitat de sèries.</li>
+</ol>`;
+function renderRut(){
+ renderRutForm();
+ if(!rutSaved){$('#rutCfg').open=true;$('#rutOut').innerHTML=`<div class='empty'>Tria els dies, el nivell i els músculs i toca <b>Crea la rutina</b>.</div>`;return}
+ const c=rutSaved;plan=buildPlan(c);
+ const tot=plan.M.reduce((a,m)=>a+m.w,0);
+ const wk=WDs.map((w,i)=>{const d=plan.days.find(x=>x.d===i);const ms=d?[...new Set(d.items.map(x=>x.mk))].map(k=>RMk(k)[3]):[];return `<div class='${d?'on':''}'><b>${w}</b>${d?ms.join(' · '):`<span class='mut'>descans</span>`}</div>`}).join('');
+ const dayC=plan.days.map(d=>`<div class='ses rday' data-d='${d.d}'><div class='sh'><h3>${WD[d.d]}</h3><span class='mut'>${d.n} sèries · ~${Math.round(d.n*3+8)} min</span></div>`+
+  d.items.map((it,j)=>`${j===0||d.items[j-1].m!==it.m?`<div class='sm'>${esc(it.m)}</div>`:''}<div class='rx' data-i='${j}'><span>${esc(it.n)}</span><span class='sr'>${it.s} × ${it.lo}–${it.hi}</span><small>${rirOf(it)} · descans ${restOf(it)}<button class='swB' aria-expanded='${openAlt===d.d+'|'+j}'>Canvia</button></small></div>${openAlt===d.d+'|'+j?altPanel(d.d,j,it):''}`).join('')+
+  `<button class='pri rStart' style='width:100%;margin-top:12px'>Comença aquest dia</button></div>`).join('');
+ const vt=`<table class='vt'><tr><th>Múscul</th><th>Sèries/setmana</th><th>Cops</th><th>Dies</th></tr>${plan.M.map(m=>`<tr><td>${esc(m.n)}${m.pr?` <span style='color:var(--acc)'>★</span>`:''}</td><td>${m.w}${m.ind?` <span class='mut'>+${m.ind} ind.</span>`:''}</td><td>${m.ses.length}</td><td>${m.ses.map(x=>WDs[x.d]).join(', ')}</td></tr>`).join('')}</table>`;
+ $('#rutOut').innerHTML=`<h2 style='font-size:clamp(24px,4vw,32px);margin:18px 0 4px'>La teva rutina</h2><p class='mut' style='margin:0'>${plan.days.length} ${plan.days.length===1?'dia':'dies'} · ${tot} sèries directes per setmana · nivell ${LV[c.lvl][0].toLowerCase()}${c.reps==='heavy'?' · més pes (5–8 reps)':''}${c.pri.length?' · prioritat: '+c.pri.map(k=>RMk(k)[1]).join(', '):''}</p>
+ ${plan.warn.map(w=>`<div class='toast'>${esc(w)}</div>`).join('')}
+ ${Object.keys(c.sw||{}).length?`<p class='mut' style='margin:10px 0 0'>Has canviat ${Object.keys(c.sw).length} ${Object.keys(c.sw).length===1?'exercici':'exercicis'} de la proposta original. <button class='swB' id='swReset'>Torna als recomanats</button></p>`:''}
+ <div class='wk'>${wk}</div><div class='hgrid'>${dayC}</div>
+ <details><summary>Sèries setmanals per múscul</summary>${vt}<p class='mut'>“ind.” són les sèries indirectes que el múscul ja rep d’altres exercicis (per exemple, el tríceps quan fas press de pit), comptades com a mitja sèrie. Per això en calen menys de directes.</p></details>
+ <details><summary>Com progressar</summary>${PROG}</details>
+ <details><summary>En què es basa la rutina</summary>${WHY}</details>`;
+}
+$('#rutCfg').addEventListener('click',e=>{const b=e.target.closest('.tg button');if(!b)return;const g=b.parentElement.id,v=b.dataset.v;
+ const tog=(a,x)=>a.includes(x)?a.filter(y=>y!==x):a.concat(x);
+ if(g==='rDays')rc.days=tog(rc.days,+v);else if(g==='rLvl')rc.lvl=+v;else if(g==='rMin')rc.min=+v;else if(g==='rEq')rc.eq=v;else if(g==='rReps')rc.reps=v;else if(g==='rMus')rc.mus=tog(rc.mus,v);
+ else if(g==='rPri'){if(rc.pri.includes(v))rc.pri=rc.pri.filter(x=>x!==v);else if(rc.pri.length<3)rc.pri.push(v);else{$('#rSt').textContent='Com a màxim 3 prioritaris. Treu-ne un abans.';return}}
+ rcDirty=true;$('#rSt').textContent='';renderRutForm()});
+$('#rGo').addEventListener('click',async()=>{
+ if(!rc.days.length){$('#rSt').textContent='Tria almenys un dia.';return}
+ if(!rc.mus.length){$('#rSt').textContent='Tria almenys un múscul.';return}
+ rutSaved=clone(rc);rcDirty=false;$('#rutCfg').open=false;renderRut();$('#rutOut').scrollIntoView({behavior:'smooth',block:'start'});
+ try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){$('#rSt').textContent='No s’ha pogut desar la rutina al compte.'}
+});
+$('#rutOut').addEventListener('click',async e=>{
+ const b=e.target.closest('.rStart');if(b)return startDay(+b.closest('.rday').dataset.d);
+ if(e.target.closest('#swReset')){rutSaved={...rutSaved,sw:{}};if(rc&&rcDirty)rc.sw={};else rc=null;openAlt=null;renderRut();try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){}return}
+ if(e.target.closest('.altX')){openAlt=null;renderRut();return}
+ const ab=e.target.closest('.alts button[data-n]');if(ab){const p=ab.closest('.alts');const it=plan.days.find(x=>x.d===+p.dataset.d)?.items[+p.dataset.i];if(it)swapEx(it.n,ab.dataset.n);return}
+ const sb=e.target.closest('.swB');if(sb&&sb.closest('.rx')){const k=sb.closest('.rday').dataset.d+'|'+sb.closest('.rx').dataset.i;openAlt=openAlt===k?null:k;renderRut();document.querySelector('.alts')?.scrollIntoView({behavior:'smooth',block:'nearest'})}
+});
+async function startDay(d){const day=plan?.days.find(x=>x.d===d);if(!day)return;
+ try{for(const it of day.items)if(!catOf(it.n))await ensureEx(it.n,mName(it.m))}catch(err){}
+ if(!started())draft={id:null,date:today(),ex:[]};
+ for(const it of day.items){const name=catOf(it.n)?.n||it.n;if(draft.ex.some(x=>norm(x.n)===norm(name)))continue;const p=lastOf(name,draft.id);
+  const lw=j=>p&&p.e.s.length?(p.e.s[j]||p.e.s[p.e.s.length-1]).w:(catOf(name)?.w||'');
+  draft.ex.push({n:name,s:Array.from({length:it.s},(_,j)=>({w:lw(j),r:''})),p:`${it.s} × ${it.lo}–${it.hi} reps · ${rirOf(it)} · descans ${restOf(it)}`})}
+ keepDraft();tab('log');scrollTo({top:0,behavior:'smooth'});msg(`Carregat l’entrenament de ${WD[d].toLowerCase()}. Apunta les repeticions de cada sèrie i desa la sessió quan acabis.`)}
+
 /* ---------- backup ---------- */
 $('#expB').addEventListener('click',async()=>{
- const data={app:'gym',v:1,exported:new Date().toISOString(),sessions,cat:Object.values(cat)};
+ const data={app:'gym',v:1,exported:new Date().toISOString(),sessions,cat:Object.values(cat),rut:rutSaved?{cfg:rutSaved}:null};
  const name='gym-copia-'+today()+'.json';
  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
  try{const f=new File([blob],name,{type:'application/json'});
@@ -520,12 +814,13 @@ $('#impF').addEventListener('change',async e=>{
   const have=new Set(sessions.map(s=>s.id));let nn=0;
   for(const c of cs)if(!catOf(c.n))await store.saveEx({...c,id:c.id||slug(c.n),m:c.m||'Altres'});
   for(const s of ss)if(!have.has(s.id)){await store.save(s);nn++}
+  const rv=d?.rut?.cfg||d?.rut;if(!rutSaved&&rv&&Array.isArray(rv.days)){rutSaved=rv;rc=null;await store.saveRut({cfg:rv,t:Date.now()})}
   $('#dSt').textContent=`Importades ${nn} sessions noves${ss.length-nn?` (${ss.length-nn} ja hi eren)`:''}.`;
  }catch(err){$('#dSt').textContent='No s\'ha pogut llegir el fitxer.'}
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=2;
+{const APPV=3;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
@@ -535,9 +830,9 @@ $('#impF').addEventListener('change',async e=>{
  if(location.protocol.startsWith('http')){checkUpdate();document.addEventListener('visibilitychange',checkUpdate);setInterval(checkUpdate,60000)}}
 
 /* ---------- tabs & render ---------- */
-function tab(k){for(const t of['log','prog','hist']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft()}
-for(const t of['log','prog','hist'])$('#t-'+t).addEventListener('click',()=>tab(t));
-function renderAll(){header();if(!$('#s-prog').hidden)renderProg();if(!$('#s-hist').hidden)renderHist();if(!$('#s-log').hidden){if(document.activeElement?.closest?.('#draft'))renderMus();else renderDraft()}}
+function tab(k){for(const t of['log','prog','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
+for(const t of['log','prog','hist','rut'])$('#t-'+t).addEventListener('click',()=>tab(t));
+function renderAll(){header();if(!$('#s-prog').hidden)renderProg();if(!$('#s-rut').hidden)renderRut();if(!$('#s-hist').hidden)renderHist();if(!$('#s-log').hidden){if(document.activeElement?.closest?.('#draft'))renderMus();else renderDraft()}}
 renderDraft();header();
 
 /* ---------- theme ---------- */
@@ -556,12 +851,33 @@ renderDraft();header();
 /* ---------- storage ---------- */
 function localStore(note){
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
- sessions=rd('gym.sessions')||[];cat=rd('gym.cat')||{};
+ sessions=rd('gym.sessions')||[];cat=rd('gym.cat')||{};rutSaved=rd('gym.rut')?.cfg||null;if(!rcDirty)rc=null;
  const put=()=>{try{localStorage.setItem('gym.sessions',JSON.stringify(sessions));localStorage.setItem('gym.cat',JSON.stringify(cat))}catch(e){}renderAll()};
- store={save:async s=>{sessions=sessions.filter(x=>x.id!==s.id).concat(s);put()},del:async id=>{sessions=sessions.filter(x=>x.id!==id);put()},saveEx:async e=>{cat[norm(e.n)]=e;put()},delEx:async e=>{delete cat[norm(e.n)];put()}};
+ store={save:async s=>{sessions=sessions.filter(x=>x.id!==s.id).concat(s);put()},del:async id=>{sessions=sessions.filter(x=>x.id!==id);put()},saveEx:async e=>{cat[norm(e.n)]=e;put()},delEx:async e=>{delete cat[norm(e.n)];put()},saveRut:async r=>{try{localStorage.setItem('gym.rut',JSON.stringify(r))}catch(e){}}};
  $('#sync').textContent=note;renderAll();
 }
-localStore('Desat en aquest dispositiu.');
+if(typeof claude==='undefined')localStore('Desat en aquest dispositiu.');
+else (async()=>{
+ $('#imp').hidden=false;
+ let done=false;
+ const fail=n=>{if(!done){done=true;clearTimeout(tm);localStore(n)}};
+ const tm=setTimeout(()=>fail('Desat només en aquest navegador (no s\'ha pogut connectar).'),10000);
+ try{
+  const db=await claude.use('db'),user=await claude.use('user');
+  if(done)return;
+  if(!db||!user)return fail('Desat només en aquest navegador.');
+  const me=await user.id();const base='data/users/'+me,cb=base+'/lists/ex';
+  store={save:s=>db.doc(base+'/'+s.id).set(s),del:id=>db.doc(base+'/'+id).delete(),saveEx:e=>db.doc(cb+'/'+e.id).set(e),delEx:e=>db.doc(cb+'/'+e.id).delete(),saveRut:r=>db.doc(base+'/lists/rut/main').set(r)};
+  db.collection(base+'/lists/rut').onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==='main');const v=d?.data();if(v?.cfg){rutSaved=v.cfg;if(!rcDirty)rc=null;if(!$('#s-rut').hidden)renderRut()}},()=>{});
+  db.collection(cb).onSnapshot(snap=>{const c={};for(const d of snap.docs){const v=d.data();c[norm(v.n)]={...v,id:v.id||d.id}}cat=c;renderAll()},()=>{});
+  db.collection(base).onSnapshot(snap=>{
+   if(!done){done=true;clearTimeout(tm)}
+   sessions=snap.docs.map(d=>{const v=d.data();return{...v,id:v.id||d.id}}).filter(s=>s.date&&Array.isArray(s.ex));
+   $('#sync').textContent='Sincronitzat al teu compte: mòbil i ordinador veuen el mateix.';
+   renderAll();
+  },()=>fail('Desat només en aquest navegador.'));
+ }catch(e){fail('Desat només en aquest navegador.')}
+})();
 }
 </script>
 </body>
