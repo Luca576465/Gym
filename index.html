@@ -257,6 +257,7 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
  <div id="rutOut"></div>
 </section>
 </main>
+<footer class="wrap" id="ver" style="padding:0 16px 28px;color:var(--mut);font-size:12px;text-align:center"></footer>
 
 <script>
 {
@@ -820,7 +821,8 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=3;
+{const APPV=4;
+ $('#ver').textContent='Versió '+APPV;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;

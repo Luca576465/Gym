@@ -3,5 +3,7 @@
 - App web estàtica a GitHub Pages: https://luca576465.github.io/Gym/ (la G majúscula compta).
 - Dades només a localStorage (gym.sessions, gym.cat, gym.rut, gym.draft). Còpia: Historial › Les meves dades (inclou la rutina).
 - També funciona com a artifact de claude.ai: si existeix `claude`, desa a la base de dades de l'artifact i mostra la importació de la nota d'iCloud. Fora de claude.ai, aquestes parts queden amagades.
-- A cada canvi, puja APPV (a index.html, secció auto-update) i "v" de version.json al mateix número, perquè les apps obertes es recarreguin soles.
+- A cada canvi, puja APPV (a index.html, secció auto-update) i "v" de version.json al mateix número, perquè les apps obertes es recarreguin soles. El número surt en petit a la part de sota de l'app ("Versió N", es llegeix d'APPV).
+- Els canvis es fan i es pugen directament a `main`, sense pull request, perquè arribin al mòbil en un minut o dos (GitHub Pages publica sol).
+- Després de cada canvi, digues a en Luca en quina versió queda l'app (p. ex. "Ara és la versió 5").
 - Si canvia la icona, canvia també el nom dels fitxers (icon-v3...) perquè el mòbil no faci servir la vella.
