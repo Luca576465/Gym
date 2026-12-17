@@ -175,6 +175,13 @@ summary{font-weight:600;cursor:pointer;min-height:28px}
 .mo b{font:800 22px/1.1 Archivo,sans-serif;text-transform:uppercase}
 .mo span{color:var(--mut);font-size:14px;font-weight:400}
 .mo svg{flex:none;transition:transform .2s}.mo[aria-expanded=false] svg{transform:rotate(-90deg)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px;margin:12px 0 6px}
+.cal .wd{text-align:center;font-size:12px;color:var(--mut);text-transform:uppercase;padding-bottom:2px}
+.cal .dy{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:15px;color:var(--mut);padding:0;min-height:0;background:transparent;border:2px solid transparent}
+.cal .dy.td{border-color:var(--line)}
+.cal button.dy{background:var(--acc2);color:var(--ink);font-weight:600;cursor:pointer}
+.cal button.dy[aria-pressed=true]{background:var(--acc);color:#fff}
+.calh{color:var(--mut);font-size:14px;margin:0 0 14px}
 .lg{margin-top:22px}.lg h3{font-size:20px;margin-bottom:6px}
 .lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid var(--line);border-radius:8px;transition:background .6s}
 .lr.hi{background:var(--acc2)}
@@ -558,8 +565,18 @@ function renderHist(){
  if(!openMo)openMo=new Set(l.length?[moKey(l[0].date)]:[]);
  const mos=[];for(const s of l){const k=moKey(s.date);let g=mos.find(x=>x.k===k);if(!g)mos.push(g={k,s:[]});g.s.push(s)}
  if(!mos.length){$('#hist').innerHTML='<div class="empty">Cap sessió amb aquest múscul.</div>';return}
- $('#hist').innerHTML=mos.map(g=>{const op=openMo.has(g.k);return `<button class="mo" data-mo="${g.k}" aria-expanded="${op}">${CHEV}<b>${esc(moName(g.k))}</b><span>${g.s.length} ${g.s.length===1?'sessió':'sessions'}</span></button>`+(op?`<div class="hgrid">${g.s.map(card).join('')}</div>`:'')}).join('');
+ $('#hist').innerHTML=mos.map(g=>{const op=openMo.has(g.k);return `<button class="mo" data-mo="${g.k}" aria-expanded="${op}">${CHEV}<b>${esc(moName(g.k))}</b><span>${g.s.length} ${g.s.length===1?'sessió':'sessions'}</span></button>`+(op?cal(g):'')}).join('');
 }
+let selDay=null;
+const p2=n=>String(n).padStart(2,'0');
+function cal(g){
+ const[y,m]=g.k.split('-').map(Number);const n=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7;
+ const t=new Date(),today=`${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}`;
+ let h=['dl','dt','dc','dj','dv','ds','dg'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(off);
+ for(let d=1;d<=n;d++){const k=`${g.k}-${p2(d)}`,c=g.s.filter(s=>s.date===k).length,td=k===today?' td':'';
+  h+=c?`<button class="dy${td}" data-day="${k}" aria-pressed="${selDay===k}" aria-label="${esc(cap(fdate(k)))}, ${c} ${c===1?'sessió':'sessions'}">${d}</button>`:`<span class="dy${td}">${d}</span>`}
+ const sel=selDay&&moKey(selDay)===g.k?g.s.filter(s=>s.date===selDay):[];
+ return `<div class="cal">${h}</div>`+(sel.length?`<div class="hgrid">${sel.map(card).join('')}</div>`:`<p class="calh">Toca un dia marcat per veure la sessió.</p>`)}
 function card(s){const gs=[];for(const e of s.ex){const m=muscleOf(e.n);if(hFil&&norm(m)!==hFil)continue;let g=gs.find(x=>norm(x.m)===norm(m));if(!g)gs.push(g={m,ex:[]});g.ex.push(e)}
   return `<div class="ses" data-id="${esc(s.id)}">
   <div class="sh"><h3>${esc(cap(fdate(s.date)))}</h3><span class="row" style="gap:0;flex-wrap:nowrap">${pendingDel===s.id?'':I('ed',PEN,'Edita la sessió')+I('del',BIN,'Esborra la sessió')}</span></div>
@@ -567,7 +584,7 @@ function card(s){const gs=[];for(const e of s.ex){const m=muscleOf(e.n);if(hFil&
   ${pendingDel===s.id?`<div class="row" style="margin-top:10px"><span class="mut">Segur?</span><button class="delY pri">Sí, esborra</button><button class="delN">No</button></div>`:''}
  </div>`}
 $('#hfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hFil=b.dataset.f;openMo=null;renderHist()});
-$('#hist').addEventListener('click',e=>{const b=e.target.closest('.mo');if(!b)return;const k=b.dataset.mo;openMo.has(k)?openMo.delete(k):openMo.add(k);renderHist()});
+$('#hist').addEventListener('click',e=>{const d=e.target.closest('.dy[data-day]');if(d){selDay=selDay===d.dataset.day?null:d.dataset.day;pendingDel=null;renderHist();return}const b=e.target.closest('.mo');if(!b)return;const k=b.dataset.mo;openMo.has(k)?openMo.delete(k):openMo.add(k);renderHist()});
 $('#hist').addEventListener('click',async e=>{
  const box=e.target.closest('.ses');const bt=e.target.closest('button');if(!box||!bt)return;const id=box.dataset.id;const c=bt.classList;
  if(c.contains('ed')){const s=sessions.find(x=>x.id===id);draft={id:s.id,date:s.date,ex:s.ex.map(x=>({n:x.n,s:x.s.map(t=>({w:t.w,r:t.r}))}))};keepDraft();renderDraft();tab('log')}
@@ -826,7 +843,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=7;
+{const APPV=8;
  $('#ver').textContent='Versió '+APPV;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
