@@ -50,7 +50,7 @@ header p{margin:6px 0 14px;color:var(--hm);font-size:14px}
 .weeks i{flex:1;background:rgba(var(--t),.12);border-radius:4px;min-height:4px}
 .weeks i.on{background:var(--acc)}
 .wl{display:flex;justify-content:space-between;font-size:12px;color:var(--hm);padding-bottom:8px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:var(--hb);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-top:1px solid rgba(var(--t),.08)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:var(--hb);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-top:1px solid rgba(var(--t),.08)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:0;background:transparent;color:var(--mut);font-size:11px;font-weight:600;border-radius:12px}
 nav button svg{width:26px;height:26px}
 nav button[aria-selected=true]{color:var(--acc)}
@@ -80,6 +80,7 @@ body:has(#live:not([hidden])){padding-bottom:calc(150px + env(safe-area-inset-bo
  </div>
 </header>
 <nav role="tablist">
+ <button role="tab" id="t-gall" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8c-1-2 0-4 2-5 0 1.5 1 2 2 2.5 0-1.5 1-2.5 2.5-3-.5 1.5 0 3 1 3.5"/><path d="M17 8.5c-3-1.5-7-1-8.5 2L6 15c-1 2.5 1 5 4 5h4c3 0 5-2.5 5-5.5 0-2-1-3.5-2-6z"/><path d="M19 9.5l2 .5-2 1"/><circle cx="15" cy="11" r=".6" fill="currentColor"/></svg>Gall</button>
  <button role="tab" id="t-log" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Avui</button>
  <button role="tab" id="t-prog" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Progrés</button>
  <button role="tab" id="t-hist" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Historial</button>
@@ -179,21 +180,24 @@ details[open]>summary::after{transform:rotate(45deg)}
 #chart{width:100%;height:280px;display:block;margin-top:12px;background:var(--card);border-radius:20px}
 #chart text{font-size:12px;fill:var(--mut)}
 #progTitle{font-size:clamp(24px,4vw,32px);margin:18px 0 0}
-#gall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:center;background:radial-gradient(circle at 30% 45%,var(--acc2),var(--card) 70%);border-radius:24px;padding:8px 16px 8px 8px;margin:4px 0 18px}
-@media(max-width:520px){#gall{grid-template-columns:1fr;padding:8px 16px 16px}}
-#gallV{position:relative;height:300px}
+#gall{display:grid;grid-template-columns:1fr;gap:4px;background:radial-gradient(circle at 30% 45%,var(--acc2),var(--card) 70%);border-radius:24px;padding:8px 16px 8px 8px;margin:4px 0 18px}
+#gall>div:last-child{padding:0 8px 10px}
+#gallV{position:relative;height:min(50vh,460px)}
 #gallV img,#gallV canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #gallV canvas{touch-action:pan-y;cursor:grab}
 #gallV img{border-radius:18px;transition:opacity .4s}#gallV.r3d img{opacity:0}
 #gall .gk{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
-#gall h2{font:800 30px/1.05 Archivo,sans-serif;margin:2px 0 6px}
+#gall h2{font:800 34px/1.05 Archivo,sans-serif;margin:2px 0 6px}
 #gall p{margin:0 0 10px;color:var(--sub);font-size:15px}
 .gbar{display:flex;gap:4px;margin:10px 0 8px}.gbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}.gbar i.on{background:var(--acc)}
 #gall small{color:var(--mut);font-size:13px;display:block}
 
 </style>
+<section id="s-gall" hidden>
+ <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><h2 id="gallN">Nivell 1</h2><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
+</section>
+
 <section id="s-prog" hidden>
- <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><span class="gk">El teu gall</span><h2 id="gallN">Nivell 1</h2><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
  <div class="chips" id="mchips"></div>
  <div class="chips" id="chips"></div>
  <div id="progBody"></div>
@@ -560,8 +564,8 @@ async function gall3d(){
    const oc=new OrbitControls(cam,r.domElement);oc.enableZoom=false;oc.enablePan=false;oc.autoRotate=true;oc.autoRotateSpeed=1.2;oc.enableDamping=true;oc.minPolarAngle=oc.maxPolarAngle=Math.PI/2-0.03;
    r.domElement.style.touchAction='pan-y';
    const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
-   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.round(w*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}};
-   r.setAnimationLoop(()=>{if($('#s-prog').hidden||document.hidden||!gall3.obj)return;size();oc.update();r.render(sc,cam)});
+   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.round(w*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;cam.position.setLength(Math.max(4.3,1.02/(Math.tan(Math.PI/12)*cam.aspect)));cam.updateProjectionMatrix()}};
+   r.setAnimationLoop(()=>{if($('#s-gall').hidden||document.hidden||!gall3.obj)return;size();oc.update();r.render(sc,cam)});
    gall3={...gall3,T,sc,ld,box,cache:{},loading:false};
   }
   const l=gall3.want;if(gall3.l===l)return;gall3.l=l;
@@ -574,7 +578,6 @@ async function gall3d(){
  }catch(e){gall3.fail=true;gall3.loading=false;console.warn('Gall 3D no disponible',e)}
 }
 function renderProg(){
- renderGall();
  const withData=new Set(exNames().map(x=>norm(x.n)));
  if(!withData.size){$('#mchips').innerHTML=$('#chips').innerHTML='';$('#progBody').innerHTML='<div class="empty">Quan hagis desat algunes sessions, aquí veuràs com evoluciona cada exercici.</div>';return}
  const ms=[];for(const x of exNames()){const m=muscleOf(x.n);if(!ms.some(y=>norm(y)===norm(m)))ms.push(m)}
@@ -926,7 +929,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=10;
+{const APPV=11;
  $('#ver').textContent='Versió '+APPV;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
@@ -937,12 +940,12 @@ $('#impF').addEventListener('change',async e=>{
  if(location.protocol.startsWith('http')){checkUpdate();document.addEventListener('visibilitychange',checkUpdate);setInterval(checkUpdate,60000)}}
 
 /* ---------- tabs & render ---------- */
-const TT={log:'Avui',prog:'Progrés',hist:'Historial',rut:'Rutina'};
+const TT={gall:'El teu gall',log:'Avui',prog:'Progrés',hist:'Historial',rut:'Rutina'};
 $('#hDate').textContent=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
 $('#liveB').addEventListener('click',()=>tab('log'));
-function tab(k){for(const t of['log','prog','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}$('#hT').textContent=TT[k];$('#hStats').hidden=k!=='log';scrollTo(0,0);live();if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
-for(const t of['log','prog','hist','rut'])$('#t-'+t).addEventListener('click',()=>tab(t));
-function renderAll(){header();if(!$('#s-prog').hidden)renderProg();if(!$('#s-rut').hidden)renderRut();if(!$('#s-hist').hidden)renderHist();if(!$('#s-log').hidden){if(document.activeElement?.closest?.('#draft'))renderMus();else renderDraft()}}
+function tab(k){for(const t of['gall','log','prog','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}$('#hT').textContent=TT[k];$('#hStats').hidden=k!=='log';scrollTo(0,0);live();if(k==='gall')renderGall();if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
+for(const t of['gall','log','prog','hist','rut'])$('#t-'+t).addEventListener('click',()=>tab(t));
+function renderAll(){header();if(!$('#s-gall').hidden)renderGall();if(!$('#s-prog').hidden)renderProg();if(!$('#s-rut').hidden)renderRut();if(!$('#s-hist').hidden)renderHist();if(!$('#s-log').hidden){if(document.activeElement?.closest?.('#draft'))renderMus();else renderDraft()}}
 renderDraft();header();
 
 /* ---------- theme ---------- */
