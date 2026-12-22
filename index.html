@@ -178,7 +178,11 @@ details[open]>summary::after{transform:rotate(45deg)}
 .pex{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}
 .pexh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .pex h3{font:600 16px/1.3 Inter,sans-serif}
-.sxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px 8px;margin-top:12px}
+.sxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:14px;margin-top:12px}
+.sxs button{display:block;min-height:0;padding:6px;margin:-6px;border-radius:12px;background:transparent;text-align:start;font-weight:400;transition:opacity .15s}
+.sxs button[aria-pressed=true]{background:rgba(var(--t),.08)}.sxs.one button[aria-pressed=false]{opacity:.4}
+.pex svg.pl *{pointer-events:none}
+.pdts{align-items:center;min-height:36px}.pdts button{min-height:36px;padding:0 14px;font-size:14px;border-radius:18px;background:rgba(var(--t),.08);color:var(--ink)}
 .sxs small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
 .sxs i{flex:none;width:10px;height:10px;border-radius:50%}
 .sxs b{display:block;font:800 21px/1.2 Archivo,sans-serif;white-space:nowrap}
@@ -619,7 +623,7 @@ const avgCh=a=>{const v=a.map(x=>x.ch).filter(x=>x!==null);return v.length?v.red
 const chDir=c=>Math.round(c)>0?'up':Math.round(c)<0?'dn':'';
 const chTxt=c=>{const r=Math.round(c);return r>0?'+'+r+' %':r<0?'−'+-r+' %':'Igual'};
 const SCOL=['#e3191f','#3987e5','#c98500','#9085e9'];const scol=i=>SCOL[i]||'var(--mut)';
-const setsHtml=p=>p.ss.map((t,i)=>`<div><small><i style="background:${scol(i)}"></i>Sèrie ${i+1}</small>${t.w?`<b>${fmt(t.w)} kg</b><span>× ${fmt(t.r)}</span>`:`<b>${fmt(t.r)}</b><span>${t.r===1?'repetició':'repeticions'}</span>`}</div>`).join('');
+const setsHtml=(p,k=null)=>p.ss.map((t,i)=>`<button data-s="${i}" aria-pressed="${k===i}"><small><i style="background:${scol(i)}"></i>Sèrie ${i+1}</small>${t.w?`<b>${fmt(t.w)} kg</b><span>× ${fmt(t.r)}</span>`:`<b>${fmt(t.r)}</b><span>${t.r===1?'repetició':'repeticions'}</span>`}</button>`).join('');
 const dayTxt=d=>d===today()?'Avui':cap(sdate(d));
 let progEx=[];
 function renderProg(){
@@ -630,32 +634,45 @@ function renderProg(){
  if(!gs.length){$('#progBody').innerHTML='<div class="empty">Quan hagis desat algunes sessions, aquí veuràs com millores.</div>';return}
  if(g){progEx=g.ex;
   $('#progBody').innerHTML=`<button class="pback" id="pBack">${CHEV}Tots els músculs</button>`+g.ex.map((p,i)=>{const l=p.sr[p.sr.length-1],one=p.sr.length<2,goal=catOf(p.n)?.goal;
-   return `<div class="pex"><div class="pexh"><div><h3>${esc(p.n)}</h3><div class="day" id="pD${i}">${esc(dayTxt(l.date))}</div></div>${one?'':`<span class="bdg ${chDir(p.ch)}">${chTxt(p.ch)}</span>`}</div><div class="sxs" id="pB${i}">${setsHtml(l)}</div>${goal?`<div class="day">Objectiu: ${esc(goal)}</div>`:''}${one?'<div class="day" style="margin-top:10px">El pròxim dia que el facis veuràs si has millorat.</div>':`<svg class="pl" data-i="${i}" role="img" aria-label="${esc(p.n)}: ${chTxt(p.ch)} des del primer dia"></svg><div class="pdts"><span>${esc(sdate(p.sr[0].date))}</span><span>${esc(sdate(l.date))}</span></div>`}</div>`}).join('');
+   return `<div class="pex"><div class="pexh"><div><h3>${esc(p.n)}</h3><div class="day" id="pD${i}">${esc(dayTxt(l.date))}</div></div>${one?'':`<span class="bdg ${chDir(p.ch)}">${chTxt(p.ch)}</span>`}</div><div class="sxs" id="pB${i}">${setsHtml(l)}</div>${goal?`<div class="day">Objectiu: ${esc(goal)}</div>`:''}${one?'<div class="day" style="margin-top:10px">El pròxim dia que el facis veuràs si has millorat.</div>':`<svg class="pl" data-i="${i}" role="img" aria-label="${esc(p.n)}: ${chTxt(p.ch)} des del primer dia"></svg><div class="pdts"><span>${esc(sdate(p.sr[0].date))}</span><button data-all="${i}" id="pA${i}" hidden>Mostra totes</button><span>${esc(sdate(l.date))}</span></div>`}</div>`}).join('');
   drawProg();return}
  const all=avgCh(gs.flatMap(x=>x.ex));
  $('#progBody').innerHTML=`<div class="phero">${all===null?'<b class="tx">Bon començament!</b><span>Quan repeteixis un exercici, aquí veuràs quant has millorat.</span>':`<b>${chTxt(all)}</b><span>de força des que vas començar</span>`}</div>
   <div class="mus">${gs.map(x=>{const c=avgCh(x.ex);return `<button data-pm="${esc(x.m)}">${musImg(x.m)}<div class="mt"><b>${esc(cap(x.m))}</b>${c===null?'<span class="pc no">Primer dia fet</span>':`<span class="pc ${chDir(c)}">${chTxt(c)}</span>`}</div></button>`}).join('')}</div>`;
 }
-function drawProg(){document.querySelectorAll('#progBody svg.pl').forEach(v=>drawLine(v,progEx[v.dataset.i].sr))}
-function drawLine(svg,sr,sel=sr.length-1){
+function drawProg(){document.querySelectorAll('#progBody svg.pl').forEach(v=>drawLine(v,progEx[v.dataset.i]))}
+/* p.k = sèrie triada (null = totes), p.at = dia triat */
+function drawLine(svg,p0){
+ const sr=p0.sr,sel=p0.at??sr.length-1,one=p0.k??null;
  const W=svg.clientWidth,H=150,P=10;if(!W)return;
  const vs=sr.flatMap(p=>p.ss.map(t=>t.v)).filter(v=>v>0);let mn=Math.min(...vs),mx=Math.max(...vs);{const f=mx*.12-(mx-mn);if(f>0){mn-=f/2;mx+=f/2}}
  const t0=+pd(sr[0].date),t1=+pd(sr[sr.length-1].date),n=Math.max(...sr.map(p=>p.ss.length));
  const X=sr.map((p,i)=>P+(t1>t0?(pd(p.date)-t0)/(t1-t0):i/(sr.length-1))*(W-2*P));
  /* si dues sèries del mateix dia són iguals, se separen una mica perquè es vegin les dues línies */
  const Y=(p,k)=>P+(1-(p.ss[k].v-mn)/(mx-mn))*(H-2*P-12)+p.ss.slice(0,k).filter(t=>t.v===p.ss[k].v).length*4;
- let g='',d='';
- for(let k=n-1;k>=0;k--){const pts=sr.map((p,i)=>p.ss[k]?.v>0?[X[i],Y(p,k),i]:null).filter(Boolean);if(!pts.length)continue;
-  g+=`<polyline fill="none" stroke="${scol(k)}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`;
-  for(const q of pts)if(q[2]===sel||pts.length===1)d+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${scol(k)}" stroke="var(--card)" stroke-width="2"/>`}
- svg._x=X;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='',d='';const ord=[...Array(n).keys()].reverse();if(one!==null)ord.push(ord.splice(ord.indexOf(one),1)[0]);
+ svg._p=[];
+ for(const k of ord){const pts=sr.map((p,i)=>p.ss[k]?.v>0?[X[i],Y(p,k),i]:null).filter(Boolean);if(!pts.length)continue;svg._p[k]=pts;const off=one!==null&&k!==one;
+  g+=`<polyline fill="none" stroke="${scol(k)}" stroke-width="${k===one?3.5:2.5}" opacity="${off?.2:1}" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`;
+  if(!off)for(const q of pts)if(q[2]===sel||pts.length===1)d+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${scol(k)}" stroke="var(--card)" stroke-width="2"/>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  svg.innerHTML=(sel<sr.length-1?`<line x1="${X[sel]}" x2="${X[sel]}" y1="0" y2="${H}" stroke="var(--mut)" stroke-dasharray="3 4"/>`:'')+g+d;
 }
-function pickPoint(e){const v=e.target.closest?.('svg.pl');if(!v||!v._x||(e.type==='pointermove'&&!e.buttons))return;
- const x=e.clientX-v.getBoundingClientRect().left,i=v.dataset.i,sr=progEx[i].sr;let k=0;v._x.forEach((q,j)=>{if(Math.abs(q-x)<Math.abs(v._x[k]-x))k=j});
- $('#pB'+i).innerHTML=setsHtml(sr[k]);$('#pD'+i).textContent=dayTxt(sr[k].date);drawLine(v,sr,k)}
-$('#progBody').addEventListener('pointerdown',pickPoint);$('#progBody').addEventListener('pointermove',pickPoint);
-$('#progBody').addEventListener('click',e=>{const m=e.target.closest('[data-pm]');if(m){curM=m.dataset.pm;renderProg();scrollTo(0,0)}else if(e.target.closest('#pBack')){curM='';renderProg();scrollTo(0,0)}});
+const segY=(pts,x)=>{let j=pts.findIndex(q=>q[0]>=x);if(j<1)return pts[j<0?pts.length-1:0][1];const a=pts[j-1],b=pts[j];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)};
+function showProg(i){const p=progEx[i],d=p.sr[p.at??p.sr.length-1],k=p.k??null;$('#pB'+i).innerHTML=setsHtml(d,k);$('#pB'+i).classList.toggle('one',k!==null);$('#pD'+i).textContent=dayTxt(d.date);const a=$('#pA'+i);if(a)a.hidden=k===null;const v=document.querySelector(`#progBody svg.pl[data-i="${i}"]`);if(v)drawLine(v,p)}
+/* Tocar el gràfic tria la línia més propera; arrossegant només es mou el punt d'aquella línia. */
+let drag=null;
+function moveDrag(e){const p=progEx[drag.i],x=e.clientX-drag.v.getBoundingClientRect().left,pts=drag.v._p[p.k??0];p.at=pts.reduce((a,q)=>Math.abs(q[0]-x)<Math.abs(a[0]-x)?q:a)[2];showProg(drag.i)}
+$('#progBody').addEventListener('pointerdown',e=>{const v=e.target.closest('svg.pl');if(!v?._p)return;const i=v.dataset.i,p=progEx[i],b=v.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;drag={v,i,k:p.k,at:p.at};
+ if(v._p.length>1){let m=1e9;v._p.forEach((pts,k)=>{const d=Math.abs(segY(pts,x)-y);if(d<m){m=d;p.k=k}})}
+ moveDrag(e)});
+$('#progBody').addEventListener('pointermove',e=>{if(drag&&e.buttons)moveDrag(e)});
+addEventListener('pointerup',()=>{drag=null});
+addEventListener('pointercancel',()=>{if(drag){const p=progEx[drag.i];if(p){p.k=drag.k;p.at=drag.at;showProg(drag.i)}drag=null}});
+$('#progBody').addEventListener('click',e=>{const sb=e.target.closest('[data-s]'),al=e.target.closest('[data-all]');
+ if(al){const p=progEx[al.dataset.all];p.k=p.at=null;showProg(al.dataset.all);return}
+ if(sb){const i=sb.parentNode.id.slice(2),p=progEx[i],k=+sb.dataset.s;if(p.sr.length<2||Math.max(...p.sr.map(q=>q.ss.length))<2||!(p.sr[p.at??p.sr.length-1].ss[k].v>0))return;if(p.k===k)p.k=p.at=null;else p.k=k;showProg(i);return}
+ const m=e.target.closest('[data-pm]');if(m){curM=m.dataset.pm;renderProg();scrollTo(0,0)}else if(e.target.closest('#pBack')){curM='';renderProg();scrollTo(0,0)}});
 addEventListener('resize',()=>{if(!$('#s-prog').hidden)drawProg()});
 
 /* ---------- history ---------- */
