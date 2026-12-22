@@ -80,9 +80,9 @@ body:has(#live:not([hidden])){padding-bottom:calc(150px + env(safe-area-inset-bo
  </div>
 </header>
 <nav role="tablist">
- <button role="tab" id="t-gall" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8c-1-2 0-4 2-5 0 1.5 1 2 2 2.5 0-1.5 1-2.5 2.5-3-.5 1.5 0 3 1 3.5"/><path d="M17 8.5c-3-1.5-7-1-8.5 2L6 15c-1 2.5 1 5 4 5h4c3 0 5-2.5 5-5.5 0-2-1-3.5-2-6z"/><path d="M19 9.5l2 .5-2 1"/><circle cx="15" cy="11" r=".6" fill="currentColor"/></svg>Gall</button>
  <button role="tab" id="t-log" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Avui</button>
  <button role="tab" id="t-prog" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Progrés</button>
+ <button role="tab" id="t-gall" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8c-1-2 0-4 2-5 0 1.5 1 2 2 2.5 0-1.5 1-2.5 2.5-3-.5 1.5 0 3 1 3.5"/><path d="M17 8.5c-3-1.5-7-1-8.5 2L6 15c-1 2.5 1 5 4 5h4c3 0 5-2.5 5-5.5 0-2-1-3.5-2-6z"/><path d="M19 9.5l2 .5-2 1"/><circle cx="15" cy="11" r=".6" fill="currentColor"/></svg>Gall</button>
  <button role="tab" id="t-hist" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Historial</button>
  <button role="tab" id="t-rut" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Rutina</button>
 </nav>
@@ -180,21 +180,22 @@ details[open]>summary::after{transform:rotate(45deg)}
 #chart{width:100%;height:280px;display:block;margin-top:12px;background:var(--card);border-radius:20px}
 #chart text{font-size:12px;fill:var(--mut)}
 #progTitle{font-size:clamp(24px,4vw,32px);margin:18px 0 0}
-#gall{display:grid;grid-template-columns:1fr;gap:4px;background:radial-gradient(circle at 30% 45%,var(--acc2),var(--card) 70%);border-radius:24px;padding:8px 16px 8px 8px;margin:4px 0 18px}
-#gall>div:last-child{padding:0 8px 10px}
-#gallV{position:relative;height:min(50vh,460px)}
+#gall{display:grid;grid-template-columns:1fr;gap:4px;margin:0 -16px 18px;text-align:center}
+#gall>div:last-child{padding:0 24px 10px;max-width:460px;margin:0 auto;width:100%}
+#gallV{position:relative;height:min(58vh,520px)}
 #gallV img,#gallV canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #gallV canvas{touch-action:pan-y;cursor:grab}
-#gallV img{border-radius:18px;transition:opacity .4s}#gallV.r3d img{opacity:0}
+#gallV img{padding:8% 10% 14%;transition:opacity .4s;filter:drop-shadow(0 18px 24px rgba(227,25,31,.45))}#gallV.r3d img{opacity:0}
 #gall .gk{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
 #gall h2{font:800 34px/1.05 Archivo,sans-serif;margin:2px 0 6px}
 #gall p{margin:0 0 10px;color:var(--sub);font-size:15px}
 .gbar{display:flex;gap:4px;margin:10px 0 8px}.gbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}.gbar i.on{background:var(--acc)}
 #gall small{color:var(--mut);font-size:13px;display:block}
+#gallC{justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0 4px}#gallC button{min-width:36px;padding:0 10px}
 
 </style>
 <section id="s-gall" hidden>
- <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><h2 id="gallN">Nivell 1</h2><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
+ <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><h2 id="gallN">Nivell 1</h2><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><div class="chips" id="gallC" hidden></div><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
 </section>
 
 <section id="s-prog" hidden>
@@ -542,13 +543,14 @@ const GALLT=[0,4,9,15,22,30,39,49];
 function gallLevel(){const lim=new Date();lim.setDate(lim.getDate()-89);const from=ymd(lim);
  const n=new Set(sessions.map(x=>x.date).filter(d=>d&&d>=from&&d<=today())).size;
  let l=0;while(l<7&&n>=GALLT[l+1])l++;return{l:l+1,n}}
-let gall3={};
-function renderGall(){const{l,n}=gallLevel();
+let gall3={},gallSee=0;const isCreator=()=>{try{return localStorage.getItem('gym.creador')==='1'}catch(e){return false}};
+function renderGall(){const{l:real,n}=gallLevel();const cr=isCreator();if(!cr)gallSee=0;const l=gallSee||real;
+ $('#gallC').hidden=!cr;if(cr)$('#gallC').innerHTML='<button aria-pressed="'+(!gallSee)+'" data-gl="0">El meu</button>'+Array.from({length:8},(_,i)=>`<button aria-pressed="${gallSee===i+1}" data-gl="${i+1}">${i+1}</button>`).join('');
  $('#gallN').textContent='Nivell '+l+' de 8';
  $('#gallT').textContent=n===1?'1 entrenament en els últims 90 dies.':n+' entrenaments en els últims 90 dies.';
  $('#gallB').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
  const f=l<8?GALLT[l]-n:0;
- $('#gallH').textContent=l<8?`Et ${f===1?'falta 1 entrenament':'falten '+f+' entrenaments'} per al nivell ${l+1}. Si deixes d'entrenar, es va afluixant.`:'Nivell màxim! Si deixes d\'entrenar, es va afluixant.';
+ $('#gallH').textContent=l<8?`Et ${f===1?'falta 1 entrenament':'falten '+f+' entrenaments'} per al nivell ${l+1}. Si deixes d'entrenar, es va afluixant.`:'Nivell màxim! Si deixes d\'entrenar, es va afluixant.';if(gallSee)$('#gallH').textContent='Vista prèvia de creador. El teu gall de veritat és al nivell '+real+'.';
  const img=$('#gallImg');if(!img.src.endsWith('gall-'+l+'.webp'))img.src='gall/gall-'+l+'.webp';img.alt='Gall al nivell '+l;
  gall3.want=l;gall3d()}
 async function gall3d(){
@@ -560,12 +562,26 @@ async function gall3d(){
    box.appendChild(r.domElement);
    const sc=new T.Scene();sc.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
    const dl=new T.DirectionalLight(0xffffff,1.4);dl.position.set(2,3,4);sc.add(dl);
-   const cam=new T.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,0.15,4.3);
-   const oc=new OrbitControls(cam,r.domElement);oc.enableZoom=false;oc.enablePan=false;oc.autoRotate=true;oc.autoRotateSpeed=1.2;oc.enableDamping=true;oc.minPolarAngle=oc.maxPolarAngle=Math.PI/2-0.03;
+   const cam=new T.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,0.35,4.6);
+   const grad=(stops,w=256,h=256,rad=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const g=rad?x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2):x.createLinearGradient(0,h,0,0);for(const[o,col]of stops)g.addColorStop(o,col);x.fillStyle=g;x.fillRect(0,0,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+   const add=m=>{m.transparent=true;m.depthWrite=false;m.blending=T.AdditiveBlending;return m};
+   const ped=new T.Group();ped.position.y=-1;sc.add(ped);
+   const base=new T.Mesh(new T.CylinderGeometry(0.95,1.12,0.26,72),new T.MeshStandardMaterial({color:0x1a1a1f,metalness:.85,roughness:.3}));base.position.y=-0.13;ped.add(base);
+   const step=new T.Mesh(new T.CylinderGeometry(1.16,1.22,0.08,72),new T.MeshStandardMaterial({color:0x121215,metalness:.8,roughness:.35}));step.position.y=-0.3;ped.add(step);
+   const top=new T.Mesh(new T.CircleGeometry(0.9,72),new T.MeshBasicMaterial({map:grad([[0,'#ffb08a'],[.35,'#ff4a3a'],[.8,'#b3101a'],[1,'#3a0508']])}));top.rotation.x=-Math.PI/2;top.position.y=0.002;ped.add(top);
+   for(const[y,r,tb]of[[0.004,0.93,0.03],[-0.26,1.15,0.018]]){const ring=new T.Mesh(new T.TorusGeometry(r,tb,12,96),new T.MeshBasicMaterial({color:0xff5a3c}));ring.rotation.x=Math.PI/2;ring.position.y=y;ped.add(ring)}
+   const beam=new T.Mesh(new T.CylinderGeometry(0.9,0.9,1.5,72,1,true),add(new T.MeshBasicMaterial({map:grad([[0,'rgba(255,70,50,.55)'],[.35,'rgba(255,50,40,.18)'],[1,'rgba(255,40,40,0)']],8,256,false),side:T.DoubleSide})));beam.position.y=0.75;ped.add(beam);
+   const halo=new T.Mesh(new T.PlaneGeometry(4.2,4.2),add(new T.MeshBasicMaterial({map:grad([[0,'rgba(255,60,40,.7)'],[.4,'rgba(227,25,31,.25)'],[1,'rgba(0,0,0,0)']])})));halo.rotation.x=-Math.PI/2;halo.position.y=-0.33;ped.add(halo);
+   const pl=new T.PointLight(0xff3020,6,4,1.6);pl.position.set(0,0.25,0);ped.add(pl);
+   const N=46,pp=new Float32Array(N*3),sp=[];for(let i=0;i<N;i++){const a=Math.random()*6.283,rr=0.2+Math.random()*0.7;pp.set([Math.cos(a)*rr,Math.random()*1.6,Math.sin(a)*rr],i*3);sp.push(0.003+Math.random()*0.006)}
+   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+   const pts=new T.Points(pg,add(new T.PointsMaterial({size:0.05,map:grad([[0,'rgba(255,230,200,1)'],[.3,'rgba(255,110,70,.8)'],[1,'rgba(255,40,40,0)']],64,64),color:0xffffff})));ped.add(pts);
+   const tick=()=>{for(let i=0;i<N;i++){let y=pp[i*3+1]+sp[i];if(y>1.6)y=0;pp[i*3+1]=y}pg.attributes.position.needsUpdate=true;pl.intensity=5+Math.sin(performance.now()/500)};
+   const oc=new OrbitControls(cam,r.domElement);oc.enableZoom=false;oc.enablePan=false;oc.autoRotate=true;oc.autoRotateSpeed=1.2;oc.enableDamping=true;oc.minPolarAngle=oc.maxPolarAngle=Math.PI/2-0.1;oc.target.set(0,-0.15,0);
    r.domElement.style.touchAction='pan-y';
    const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
-   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.round(w*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;cam.position.setLength(Math.max(4.3,1.02/(Math.tan(Math.PI/12)*cam.aspect)));cam.updateProjectionMatrix()}};
-   r.setAnimationLoop(()=>{if($('#s-gall').hidden||document.hidden||!gall3.obj)return;size();oc.update();r.render(sc,cam)});
+   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.round(w*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;{const d=Math.max(4.6,1.3/(Math.tan(Math.PI/12)*cam.aspect));const v=cam.position.clone().sub(oc.target).setLength(d);cam.position.copy(oc.target).add(v)}cam.updateProjectionMatrix()}};
+   r.setAnimationLoop(()=>{if($('#s-gall').hidden||document.hidden||!gall3.obj)return;size();tick();oc.update();r.render(sc,cam)});
    gall3={...gall3,T,sc,ld,box,cache:{},loading:false};
   }
   const l=gall3.want;if(gall3.l===l)return;gall3.l=l;
@@ -929,8 +945,10 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=11;
+{const APPV=12;
  $('#ver').textContent='Versió '+APPV;
+ {let c=0,t=0;$('#ver').addEventListener('click',()=>{const now=Date.now();c=now-t<1000?c+1:1;t=now;if(c>=7){c=0;const on=!isCreator();try{localStorage.setItem('gym.creador',on?'1':'0')}catch(e){}renderGall();msg(on?'Mode creador activat: a la pestanya Gall pots veure tots els nivells.':'Mode creador desactivat.')}});}
+ $('#gallC').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;gallSee=+b.dataset.gl;renderGall()});
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
@@ -943,8 +961,8 @@ $('#impF').addEventListener('change',async e=>{
 const TT={gall:'El teu gall',log:'Avui',prog:'Progrés',hist:'Historial',rut:'Rutina'};
 $('#hDate').textContent=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
 $('#liveB').addEventListener('click',()=>tab('log'));
-function tab(k){for(const t of['gall','log','prog','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}$('#hT').textContent=TT[k];$('#hStats').hidden=k!=='log';scrollTo(0,0);live();if(k==='gall')renderGall();if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
-for(const t of['gall','log','prog','hist','rut'])$('#t-'+t).addEventListener('click',()=>tab(t));
+function tab(k){for(const t of['log','prog','gall','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}$('#hT').textContent=TT[k];$('#hStats').hidden=k!=='log';scrollTo(0,0);live();if(k==='gall')renderGall();if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
+for(const t of['log','prog','gall','hist','rut'])$('#t-'+t).addEventListener('click',()=>tab(t));
 function renderAll(){header();if(!$('#s-gall').hidden)renderGall();if(!$('#s-prog').hidden)renderProg();if(!$('#s-rut').hidden)renderRut();if(!$('#s-hist').hidden)renderHist();if(!$('#s-log').hidden){if(document.activeElement?.closest?.('#draft'))renderMus();else renderDraft()}}
 renderDraft();header();
 
