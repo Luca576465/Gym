@@ -269,7 +269,29 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
 .mge{justify-content:space-between;flex-wrap:nowrap;background:var(--bg);border-top:1px solid var(--line);padding:2px 2px 2px 44px;font-size:15px;color:var(--sub)}
 .ib{width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;background:transparent;color:var(--mut)}
 .ib:hover{color:var(--ink)}.ib.exD:hover{color:var(--acc)}
-.rf h4{margin:18px 0 8px;font-size:15px;font-family:Inter,sans-serif}
+.rcta{display:flex;align-items:flex-end;gap:4px;background:var(--card);box-shadow:var(--sh);border-radius:20px;overflow:hidden;padding:0 16px 0 0;margin:14px 0}
+.rcta img{flex:none;width:132px;height:112px;object-fit:cover;object-position:50% 0;margin-top:12px}.rcta div{flex:1;padding:16px 0}.rcta b{display:block;font:800 18px/1.15 Archivo,sans-serif;margin-bottom:10px}.rcta button{width:100%;padding:0 10px}
+.rhero{text-align:center;padding:4px 0 10px}.rhero img{display:block;width:min(100%,380px);margin:0 auto;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.rhero h2{font-size:28px;margin:6px 0 8px}.rhero p{margin:0 auto 18px;color:var(--mut);max-width:320px}.rhero button{width:100%;max-width:420px;min-height:54px;font-size:18px;border-radius:16px}
+#coach{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink)}
+#coach[open]{display:flex;flex-direction:column;animation:cin .28s cubic-bezier(.2,.8,.3,1)}@keyframes cin{from{transform:translateY(40px);opacity:0}}
+.cbar,.cbody,.cfoot{width:100%;max-width:520px;margin:0 auto}
+.cbar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 10px 6px}.cbar button{flex:none;width:44px;padding:0;background:transparent;display:grid;place-items:center}
+.cprog{flex:1;height:8px;border-radius:4px;background:rgba(var(--t),.1);overflow:hidden}.cprog i{display:block;height:100%;border-radius:4px;background:var(--acc);transition:width .3s}
+.cbody{flex:1;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:column}
+.cbub{position:relative;flex:none;background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:16px 18px;text-align:center}
+.cbub::after{content:'';position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;background:var(--card);transform:rotate(45deg);border-radius:0 0 5px 0}
+.cbub h2{font-size:23px;line-height:1.15;outline:0}.cbub p{margin:6px 0 0;color:var(--mut);font-size:15px}.cbub p:empty{display:none}
+#cImg{flex:none;display:block;align-self:center;height:clamp(130px,27vh,250px);margin:14px 0 0;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+#coach.petit #cImg{height:clamp(100px,16vh,150px)}#coach.fi #cImg{height:auto;width:min(100%,420px);margin:auto 0}
+#cOpt{flex:none;display:grid;gap:10px;margin-top:4px}
+.co{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:8px 18px;border-radius:16px;background:var(--card);box-shadow:var(--sh);text-align:start;font-size:17px}
+.co small{color:var(--mut);font-size:14px;font-weight:400}.co[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+#cOpt.dies{grid-template-columns:repeat(4,1fr)}#cOpt.dies .co{justify-content:center;padding:0}#cOpt.dies .co[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:none}
+#cOpt.mus{grid-template-columns:repeat(3,1fr);margin:4px 0 0}#cOpt.mus button{border-radius:16px}#cOpt.mus button .mt{left:10px;right:6px;bottom:9px}#cOpt.mus button b{font-size:14px}
+#cOpt.mus button[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+#cOpt.mus button[aria-pressed=true]::before{content:'✓';position:absolute;z-index:2;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/24px Inter,sans-serif;text-align:center}
+.cfoot{flex:none;padding:10px 16px calc(env(safe-area-inset-bottom) + 14px)}.cfoot button{width:100%;min-height:54px;font-size:18px;border-radius:16px}.cfoot button:disabled{background:rgba(var(--t),.1);color:var(--mut);cursor:default}
 .tg{display:flex;flex-wrap:wrap;gap:8px}
 .tg button{min-height:40px;border:1px solid var(--line);background:var(--bg);font-size:15px;border-radius:20px}
 .tg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -309,22 +331,16 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
  <div id="hist"></div>
 </section>
 <section id="s-rut" hidden>
- <details id="rutCfg">
-  <summary>Configura la teva rutina</summary>
-  <div class="rf">
-   <h4>Quins dies pots entrenar?</h4><div class="tg" id="rDays"></div>
-   <h4>Quant temps fa que entrenes?</h4><div class="tg" id="rLvl"></div>
-   <h4>Temps per sessió</h4><div class="tg" id="rMin"></div>
-   <h4>Repeticions</h4><div class="tg" id="rReps"></div>
-   <h4>Material</h4><div class="tg" id="rEq"></div>
-   <h4>Músculs a entrenar</h4><div class="tg" id="rMus"></div>
-   <h4>Músculs a prioritzar <span class="mut" style="font-weight:400">(com a màxim 3)</span></h4><div class="tg" id="rPri"></div>
-   <div class="row" style="margin-top:18px"><button class="pri" id="rGo">Crea la rutina</button><span class="mut" id="rSt"></span></div>
-  </div>
- </details>
+ <div id="rutTop"></div>
  <div id="rutOut"></div>
 </section>
 </main>
+<dialog id="coach" aria-labelledby="cQ">
+ <div class="cbar"><button id="cBack" aria-label="Enrere"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cprog" id="cProg" role="progressbar" aria-valuemin="1"><i></i></div><button id="cX" aria-label="Tanca"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="cbody"><div class="cbub"><h2 id="cQ" tabindex="-1"></h2><p id="cS"></p></div><img id="cImg" alt="">
+ <div id="cOpt"></div></div>
+ <div class="cfoot"><button class="pri" id="cGo">Continua</button></div>
+</dialog>
 <footer class="wrap" id="ver" style="padding:14px 16px 28px;color:var(--mut);font-size:12px;text-align:center"></footer>
 
 <script>
@@ -881,24 +897,50 @@ function altPanel(d,j,it){const eq=rutSaved.eq,okEq=n=>eq==='full'||'BMC'.includ
  const ch=l=>l.map(n=>`<button data-n='${esc(n)}'>${esc(n)}${rutSaved.reps==='heavy'?'':` <span class='mut' style='font-size:12px'>${EXM[n][1]}–${EXM[n][2]}</span>`}</button>`).join('');
  return `<div class='alts' data-d='${d}' data-i='${j}'>${sim.length?`<p>Opcions similars a ${esc(it.n)}:</p><div class='tg'>${ch(sim)}</div>`:''}${oth.length?`<p>Altres exercicis de ${esc(it.m.toLowerCase())}:</p><div class='tg'>${ch(oth)}</div>`:''}${!sim.length&&!oth.length?`<p>No hi ha alternatives amb el material triat.</p>`:''}<p style='margin-top:10px'>El canvi s’aplica a tota la rutina. <button class='altX swB'>Tanca</button></p></div>`}
 async function swapEx(y,z){const sw={...(rutSaved.sw||{})};delete sw[z];for(const k in sw)if(sw[k]===y)sw[k]=z;sw[y]=z;for(const k in sw)if(sw[k]===k)delete sw[k];
- rutSaved={...rutSaved,sw};if(rc&&rcDirty)rc.sw=sw;else rc=null;openAlt=null;renderRut();
+ rutSaved={...rutSaved,sw};openAlt=null;renderRut();
  try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){}}
 const DEF={days:[0,1,3,4],lvl:1,min:60,eq:'full',mus:['pit','esquena','espatlles','cames','biceps','triceps','abdominals'],pri:[]};
-let rutSaved=null,rc=null,rcDirty=false,plan=null,openAlt=null,openD=null;
+let rutSaved=null,plan=null,openAlt=null,openD=null;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const mName=n=>{const m=muscles().find(x=>norm(x.m)===norm(n));return m?m.m:n};
-const TG=(id,items,on)=>{$(id).innerHTML=items.map(([v,l,sub])=>`<button data-v='${v}' aria-pressed='${on(String(v))}'>${l}${sub?` <span class='mut' style='font-size:12px'>${sub}</span>`:''}</button>`).join('')};
-function renderRutForm(){
- if(!rc)rc=clone(rutSaved||DEF);
- TG('#rDays',WDs.map((w,i)=>[i,w]),v=>rc.days.includes(+v));
- TG('#rLvl',LV.map((l,i)=>[i,l[0],l[1]]),v=>rc.lvl===+v);
- TG('#rMin',[45,60,75,90].map(x=>[x,x+' min']),v=>rc.min===+v);
- TG('#rReps',[['bal','Equilibrat','6–15 reps'],['heavy','Més pes','5–8 reps']],v=>(rc.reps||'bal')===v);
- TG('#rEq',[['full','Gimnàs complet'],['basic','Només barres, manuelles i banc']],v=>rc.eq===v);
- TG('#rMus',RM.map(r=>[r[0],r[1]]),v=>rc.mus.includes(v));
- rc.pri=rc.pri.filter(p=>rc.mus.includes(p));
- TG('#rPri',RM.filter(r=>rc.mus.includes(r[0])).map(r=>[r[0],r[1]]),v=>rc.pri.includes(v));
-}
+/* ---------- el gall fa les preguntes, d'una en una ---------- */
+const CQ=[
+ {k:'days',multi:1,img:'hola',cls:'dies',q:'Ei! Quins dies pots entrenar?',s:'Tria tots els que et vagin bé.',o:()=>WDs.map((w,i)=>[i,w])},
+ {k:'lvl',img:'pensa',q:'Quant temps fa que entrenes?',o:()=>LV.map((l,i)=>[i,l[0],l[1]])},
+ {k:'min',img:'apunta',q:'Quanta estona tens cada dia?',o:()=>[45,60,75,90].map(x=>[x,x+' minuts'])},
+ {k:'reps',img:'pensa',q:'Com vols entrenar?',o:()=>[['bal','Equilibrat','6–15 repeticions'],['heavy','Amb més pes','5–8 repeticions']]},
+ {k:'eq',img:'apunta',q:'Quin material tens?',o:()=>[['full','Gimnàs complet'],['basic','Barres, manuelles i banc']]},
+ {k:'mus',multi:1,mus:1,img:'hola',q:'Quins músculs vols entrenar?',s:'Treu els que no vulguis.',o:()=>RM.map(r=>[r[0],r[1]])},
+ {k:'pri',multi:1,mus:1,opt:1,max:3,img:'pensa',q:'N’hi ha algun que vulguis fer créixer més?',s:'Fins a 3. Si no, continua.',o:()=>RM.filter(r=>wz.mus.includes(r[0])).map(r=>[r[0],r[1]])}];
+const CIMG=k=>'gall/coach-'+k+'.webp';
+let wz=null,wi=0;
+function openCoach(){wz=rutSaved?{...clone(rutSaved),reps:rutSaved.reps||'bal'}:{days:[],lvl:null,min:null,reps:null,eq:null,mus:[...DEF.mus],pri:[]};wi=0;
+ for(const k of['hola','pensa','apunta','genial'])new Image().src=CIMG(k);
+ $('#coach').showModal();coachStep()}
+const coachOk=()=>{const c=CQ[wi];return!c||c.opt||(c.multi?wz[c.k].length>0:wz[c.k]!==null)};
+function coachStep(){const c=CQ[wi],D=$('#coach');D.classList.toggle('petit',!!c?.mus);D.classList.toggle('fi',!c);
+ $('#cProg i').style.width=Math.min(wi+1,CQ.length)/CQ.length*100+'%';$('#cProg').setAttribute('aria-valuemax',CQ.length);$('#cProg').setAttribute('aria-valuenow',Math.min(wi+1,CQ.length));$('#cProg').setAttribute('aria-label','Pregunta '+Math.min(wi+1,CQ.length)+' de '+CQ.length);
+ $('#cBack').style.visibility=wi&&c?'':'hidden';
+ $('#cQ').textContent=c?c.q:'Ja la tens!';$('#cS').textContent=c?c.s||'':`${wz.days.length} ${wz.days.length===1?'dia':'dies'} per setmana, feta a mida per a tu. Som-hi!`;
+ $('#cImg').src=CIMG(c?c.img:'genial');$('#cGo').textContent=c?(wi===CQ.length-1?'Crea la rutina':'Continua'):'Mostra’m la rutina';
+ coachOpts();D.querySelector('.cbody').scrollTop=0;$('#cQ').focus({preventScroll:true})}
+function coachOpts(){const c=CQ[wi],O=$('#cOpt');$('#cGo').disabled=!coachOk();$('#cGo').style.visibility=c&&!c.multi&&wz[c.k]===null?'hidden':'';if(!c){O.className='';O.innerHTML='';return}
+ O.className=c.mus?'mus':c.cls||'';const on=v=>c.multi?wz[c.k].some(x=>String(x)===String(v)):String(wz[c.k])===String(v);
+ O.innerHTML=c.o().map(([v,l,sub])=>c.mus?`<button data-v="${v}" aria-pressed="${on(v)}">${musImg(l)}<div class="mt"><b>${l}</b></div></button>`:`<button class="co" data-v="${v}" aria-pressed="${on(v)}">${l}${sub?`<small>${sub}</small>`:''}</button>`).join('')}
+$('#cOpt').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const c=CQ[wi],v=typeof c.o()[0][0]==='number'?+b.dataset.v:b.dataset.v;
+ if(!c.multi){wz[c.k]=v}else{const a=wz[c.k];if(a.includes(v))wz[c.k]=a.filter(x=>x!==v);else if(c.max&&a.length>=c.max){$('#cS').textContent='Com a màxim '+c.max+'. Treu-ne un abans.';return}else a.push(v);if(c.s)$('#cS').textContent=c.s}
+ if(c.k==='mus')wz.pri=wz.pri.filter(p=>wz.mus.includes(p));
+ for(const x of $('#cOpt').children)x.setAttribute('aria-pressed',c.multi?wz[c.k].some(y=>String(y)===x.dataset.v):x===b);
+ $('#cGo').disabled=!coachOk();
+ if(!c.multi){const at=wi,w=wz;setTimeout(()=>{if(wi===at&&wz===w&&$('#coach').open)coachNext()},260)}});
+async function coachNext(){if(!coachOk())return;if(!CQ[wi]){$('#coach').close();scrollTo(0,0);return}
+ if(wi<CQ.length-1){wi++;coachStep();return}
+ wi++;wz.days.sort((a,b)=>a-b);rutSaved=clone(wz);openD=null;openAlt=null;renderRut();coachStep();
+ try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){$('#cS').textContent='La rutina està feta, però no s’ha pogut desar al compte.'}}
+$('#cGo').addEventListener('click',coachNext);
+$('#cBack').addEventListener('click',()=>{if(wi){wi--;coachStep()}});
+$('#cX').addEventListener('click',()=>$('#coach').close());
+$('#rutTop').addEventListener('click',e=>{if(e.target.closest('button'))openCoach()});
 const WHY=`<ul class='why'>
 <li><b>El volum setmanal és el que més compta.</b> Com més sèries efectives fas per múscul a la setmana, més creixes, però cada sèrie de més aporta una mica menys que l’anterior (Pelland et al., 2026, <i>Sports Medicine</i>, 67 estudis). Punt de partida: unes 8 sèries setmanals per múscul si ets principiant, 11 si ets intermedi i 13 si ets avançat, i entre 3 i 6 més per als músculs prioritaris. Cames en porta més perquè inclou quàdriceps i isquios.</li>
 <li><b>La freqüència només serveix per repartir aquest volum.</b> Amb les mateixes sèries totals, entrenar un múscul 1, 2 o 3 cops per setmana dona pràcticament la mateixa hipertròfia (Schoenfeld et al., 2019; Pelland et al., 2026). El que sí té un límit és cada sessió: a partir d’unes 11 sèries d’un mateix múscul en un dia, les de més aporten molt poc (Remmert et al., 2025). Per això l’app divideix un múscul en més dies només quan les sèries no hi caben bé, i a partir de 6 sèries el fa 2 cops per tenir sèries més fresques i de més qualitat. No et farà fer 3 o 4 cops un múscul si no ho necessita.</li>
@@ -918,8 +960,8 @@ const PROG=`<ol class='why'>
 <li>Si acumules molta fatiga i rendeixes menys diverses sessions seguides, fes una setmana amb la meitat de sèries.</li>
 </ol>`;
 function renderRut(){
- renderRutForm();
- if(!rutSaved){$('#rutCfg').open=true;$('#rutOut').innerHTML=`<div class='empty'>Tria els dies, el nivell i els músculs i toca <b>Crea la rutina</b>.</div>`;return}
+ if(!rutSaved){$('#rutTop').innerHTML=`<div class="rhero"><img src="${CIMG('hola')}" alt="El gall et saluda"><h2>Et faig la rutina?</h2><p>Et faré ${CQ.length} preguntes ràpides i te la prepararé a mida.</p><button class="pri">Crea la meva rutina</button></div>`;$('#rutOut').innerHTML='';return}
+ $('#rutTop').innerHTML=`<div class="rcta"><img src="${CIMG('apunta')}" alt=""><div><b>Vols canviar de rutina?</b><button class="pri">Crea una rutina nova</button></div></div>`;
  const c=rutSaved;plan=buildPlan(c);
  const tot=plan.M.reduce((a,m)=>a+m.w,0);
  const wk=WDs.map((w,i)=>{const d=plan.days.find(x=>x.d===i);const ms=d?[...new Set(d.items.map(x=>x.mk))].map(k=>RMk(k)[3]):[];return `<div class='${d?'on':''}'><b>${w}</b>${d?ms.join(' · '):''}</div>`}).join('');
@@ -936,21 +978,10 @@ function renderRut(){
  <details><summary>Com progressar</summary>${PROG}</details>
  <details><summary>En què es basa la rutina</summary>${WHY}</details>`;
 }
-$('#rutCfg').addEventListener('click',e=>{const b=e.target.closest('.tg button');if(!b)return;const g=b.parentElement.id,v=b.dataset.v;
- const tog=(a,x)=>a.includes(x)?a.filter(y=>y!==x):a.concat(x);
- if(g==='rDays')rc.days=tog(rc.days,+v);else if(g==='rLvl')rc.lvl=+v;else if(g==='rMin')rc.min=+v;else if(g==='rEq')rc.eq=v;else if(g==='rReps')rc.reps=v;else if(g==='rMus')rc.mus=tog(rc.mus,v);
- else if(g==='rPri'){if(rc.pri.includes(v))rc.pri=rc.pri.filter(x=>x!==v);else if(rc.pri.length<3)rc.pri.push(v);else{$('#rSt').textContent='Com a màxim 3 prioritaris. Treu-ne un abans.';return}}
- rcDirty=true;$('#rSt').textContent='';renderRutForm()});
-$('#rGo').addEventListener('click',async()=>{
- if(!rc.days.length){$('#rSt').textContent='Tria almenys un dia.';return}
- if(!rc.mus.length){$('#rSt').textContent='Tria almenys un múscul.';return}
- rutSaved=clone(rc);rcDirty=false;$('#rutCfg').open=false;renderRut();$('#rutOut').scrollIntoView({behavior:'smooth',block:'start'});
- try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){$('#rSt').textContent='No s’ha pogut desar la rutina al compte.'}
-});
 $('#rutOut').addEventListener('click',async e=>{
  const b=e.target.closest('.rStart');if(b)return startDay(+b.closest('.rday').dataset.d);
  const dt=e.target.closest('.dT');if(dt){const d=+dt.closest('.rday').dataset.d;openD.has(d)?openD.delete(d):openD.add(d);if(!openD.has(d)&&openAlt?.startsWith(d+'|'))openAlt=null;renderRut();return}
- if(e.target.closest('#swReset')){rutSaved={...rutSaved,sw:{}};if(rc&&rcDirty)rc.sw={};else rc=null;openAlt=null;renderRut();try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){}return}
+ if(e.target.closest('#swReset')){rutSaved={...rutSaved,sw:{}};openAlt=null;renderRut();try{await store?.saveRut?.({cfg:rutSaved,t:Date.now()})}catch(err){}return}
  if(e.target.closest('.altX')){openAlt=null;renderRut();return}
  const ab=e.target.closest('.alts button[data-n]');if(ab){const p=ab.closest('.alts');const it=plan.days.find(x=>x.d===+p.dataset.d)?.items[+p.dataset.i];if(it)swapEx(it.n,ab.dataset.n);return}
  const sb=e.target.closest('.swB');if(sb&&sb.closest('.rx')){const k=sb.closest('.rday').dataset.d+'|'+sb.closest('.rx').dataset.i;openAlt=openAlt===k?null:k;renderRut();document.querySelector('.alts')?.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -985,7 +1016,7 @@ $('#impF').addEventListener('change',async e=>{
   const have=new Set(sessions.map(s=>s.id));let nn=0;
   for(const c of cs)if(!catOf(c.n))await store.saveEx({...c,id:c.id||slug(c.n),m:c.m||'Altres'});
   for(const s of ss)if(!have.has(s.id)){await store.save(s);nn++}
-  const rv=d?.rut?.cfg||d?.rut;if(!rutSaved&&rv&&Array.isArray(rv.days)){rutSaved=rv;rc=null;await store.saveRut({cfg:rv,t:Date.now()})}
+  const rv=d?.rut?.cfg||d?.rut;if(!rutSaved&&rv&&Array.isArray(rv.days)){rutSaved=rv;await store.saveRut({cfg:rv,t:Date.now()})}
   $('#dSt').textContent=`Importades ${nn} sessions noves${ss.length-nn?` (${ss.length-nn} ja hi eren)`:''}.`;
  }catch(err){$('#dSt').textContent='No s\'ha pogut llegir el fitxer.'}
 });
@@ -996,7 +1027,7 @@ $('#impF').addEventListener('change',async e=>{
  {let c=0,t=0;$('#ver').addEventListener('click',()=>{const now=Date.now();c=now-t<1000?c+1:1;t=now;if(c>=7){c=0;const on=!isCreator();try{localStorage.setItem('gym.creador',on?'1':'0')}catch(e){}renderGall();msg(on?'Mode creador activat: a la pestanya Gall pots veure tots els nivells.':'Mode creador desactivat.')}});}
  $('#gallC').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;gallSee=+b.dataset.gl;renderGall()});
  async function checkUpdate(){
-  if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
+  if(document.hidden||$('#coach').open||document.activeElement?.matches?.('input,textarea,select'))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
    if(v>APPV&&sessionStorage.getItem('gym-upd')!==String(v)){sessionStorage.setItem('gym-upd',String(v));
     await Promise.all(['./','index.html','manifest.webmanifest'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{})));location.reload()}}catch(e){}
@@ -1022,7 +1053,7 @@ renderDraft();header();
 /* ---------- storage ---------- */
 function localStore(note){
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
- sessions=rd('gym.sessions')||[];cat=rd('gym.cat')||{};rutSaved=rd('gym.rut')?.cfg||null;if(!rcDirty)rc=null;
+ sessions=rd('gym.sessions')||[];cat=rd('gym.cat')||{};rutSaved=rd('gym.rut')?.cfg||null;
  const put=()=>{try{localStorage.setItem('gym.sessions',JSON.stringify(sessions));localStorage.setItem('gym.cat',JSON.stringify(cat))}catch(e){}renderAll()};
  store={save:async s=>{sessions=sessions.filter(x=>x.id!==s.id).concat(s);put()},del:async id=>{sessions=sessions.filter(x=>x.id!==id);put()},saveEx:async e=>{cat[norm(e.n)]=e;put()},delEx:async e=>{delete cat[norm(e.n)];put()},saveRut:async r=>{try{localStorage.setItem('gym.rut',JSON.stringify(r))}catch(e){}}};
  $('#sync').textContent=note;renderAll();
@@ -1039,7 +1070,7 @@ else (async()=>{
   if(!db||!user)return fail('Desat només en aquest navegador.');
   const me=await user.id();const base='data/users/'+me,cb=base+'/lists/ex';
   store={save:s=>db.doc(base+'/'+s.id).set(s),del:id=>db.doc(base+'/'+id).delete(),saveEx:e=>db.doc(cb+'/'+e.id).set(e),delEx:e=>db.doc(cb+'/'+e.id).delete(),saveRut:r=>db.doc(base+'/lists/rut/main').set(r)};
-  db.collection(base+'/lists/rut').onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==='main');const v=d?.data();if(v?.cfg){rutSaved=v.cfg;if(!rcDirty)rc=null;if(!$('#s-rut').hidden)renderRut()}},()=>{});
+  db.collection(base+'/lists/rut').onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==='main');const v=d?.data();if(v?.cfg){rutSaved=v.cfg;if(!$('#s-rut').hidden)renderRut()}},()=>{});
   db.collection(cb).onSnapshot(snap=>{const c={};for(const d of snap.docs){const v=d.data();c[norm(v.n)]={...v,id:v.id||d.id}}cat=c;renderAll()},()=>{});
   db.collection(base).onSnapshot(snap=>{
    if(!done){done=true;clearTimeout(tm)}
