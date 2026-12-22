@@ -167,19 +167,24 @@ details[open]>summary::after{transform:rotate(45deg)}
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:0;background:var(--card);border-radius:20px;min-height:38px;font-size:14px;color:var(--mut)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#mchips button{text-transform:uppercase;font-family:Archivo,sans-serif}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:var(--card);border-radius:16px;padding:12px}
-.stat.hot{background:linear-gradient(135deg,var(--acc2),var(--card) 80%)}
-.stat b{display:block;font:800 26px/1.1 Archivo,sans-serif}
-.stat span{font-size:13px;color:var(--mut)}
-.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px}
-.seg button{min-height:38px;background:transparent;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-#chart{width:100%;height:280px;display:block;margin-top:12px;background:var(--card);border-radius:20px}
-#chart text{font-size:12px;fill:var(--mut)}
-#progTitle{font-size:clamp(24px,4vw,32px);margin:18px 0 0}
+.phero{padding:14px 0 6px}
+.phero b{display:block;font:800 68px/1 Archivo,sans-serif;letter-spacing:-.03em}
+.phero b.tx{font-size:32px;letter-spacing:-.01em;line-height:1.1}
+.phero span{display:block;color:var(--mut);font-size:16px;margin-top:6px}
+.mus button .pc{display:block;font:800 26px/1.1 Archivo,sans-serif;color:#fff;margin-top:3px}
+.mus button .pc.up{color:#4ade80}.mus button .pc.dn{color:#fbbf24}.mus button .pc.no{font:500 14px/1.4 Inter,sans-serif;color:#b9b9c0}
+.pback{display:inline-flex;align-items:center;gap:4px;background:transparent;padding:0 12px 0 0;color:var(--acc);margin:-4px 0 0 -6px}
+.pback svg{transform:rotate(90deg)}
+.pex{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}
+.pexh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pex h3{font:600 16px/1.3 Inter,sans-serif}
+.pex .big{font:800 30px/1.1 Archivo,sans-serif;margin-top:6px}
+.pex .day{color:var(--mut);font-size:14px;margin-top:2px}
+.bdg{flex:none;font:800 17px/1 Archivo,sans-serif;border-radius:20px;padding:8px 12px;background:rgba(var(--t),.08);color:var(--ink)}
+.bdg.up{background:rgba(34,197,94,.16);color:#4ade80}.bdg.dn{background:rgba(245,158,11,.16);color:#fbbf24}
+:root.light .bdg.up{color:#166534}:root.light .bdg.dn{color:#854d0e}
+.pex svg.pl{width:100%;height:120px;display:block;margin-top:10px;cursor:pointer;touch-action:pan-y}
+.pdts{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
 #gall{display:grid;grid-template-columns:1fr;gap:4px;margin:0 -16px 18px;text-align:center}
 #gall>div:last-child{padding:0 24px 10px;max-width:460px;margin:0 auto;width:100%}
 #gallV{position:relative;height:min(60vh,540px);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%),radial-gradient(ellipse 75% 95% at 50% 45%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 72%,transparent 100%),radial-gradient(ellipse 75% 95% at 50% 45%,#000 70%,transparent 100%);mask-composite:intersect}
@@ -202,8 +207,6 @@ details[open]>summary::after{transform:rotate(45deg)}
 </section>
 
 <section id="s-prog" hidden>
- <div class="chips" id="mchips"></div>
- <div class="chips" id="chips"></div>
  <div id="progBody"></div>
 </section>
 
@@ -221,10 +224,6 @@ details[open]>summary::after{transform:rotate(45deg)}
 .cal button.dy{background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
 .cal button.dy[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
 .calh{color:var(--mut);font-size:14px;margin:0 0 14px}
-.lg{margin-top:22px}.lg h3{font-size:20px;margin-bottom:6px}
-.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid var(--line);border-radius:8px;transition:background .6s}
-.lr.hi{background:var(--acc2)}
-.lr .d{font-size:15px}.lr .d em{font-style:normal;color:var(--acc);font-weight:600;font-size:13px;margin-left:6px}
 .ses{background:var(--card);border-radius:20px;padding:8px 14px 12px;overflow:hidden}
 .rim{display:flex;height:96px;margin:-8px -14px 6px}.rim img{flex:1;width:0;object-fit:cover}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -327,7 +326,7 @@ const norm=s=>String(s||'').trim().toLowerCase();
 const slug=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||uid();
 const cap=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1).toLowerCase():s};
 
-let sessions=[],cat={},store=null,cur='',curM='',metric='e1rm';
+let sessions=[],cat={},store=null,curM='';
 let draft=loadDraft();
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem('gym.draft'));if(d&&d.ex)return d}catch(e){}return{id:null,date:today(),ex:[]}}
 function keepDraft(){try{localStorage.setItem('gym.draft',JSON.stringify(draft))}catch(e){}}
@@ -365,7 +364,6 @@ async function renameEx(oldN,newN){
   const ex=[];for(const x of s.ex){const n=norm(x.n)===ok?final:x.n;const prev=ex.find(y=>norm(y.n)===norm(n));if(prev)prev.s=prev.s.concat(x.s);else ex.push({...x,n,s:[...x.s]})}
   await store.save({...s,ex})}
  for(const d of draft.ex)if(norm(d.n)===ok)d.n=final;keepDraft();
- if(norm(cur)===ok)cur=final;
 }
 async function renameM(oldM,newM){
  const ok=norm(oldM);if(!newM||newM===oldM)return;
@@ -607,62 +605,47 @@ async function gall3d(){
   if(gall3.obj)gall3.sc.remove(gall3.obj);gall3.sc.add(o);gall3.obj=o;gall3.box.classList.add('r3d');
  }catch(e){gall3.fail=true;gall3.loading=false;console.warn('Gall 3D no disponible',e)}
 }
+/* Punts d'un exercici: v = força estimada (pes i repeticions); si és sense pes, les repeticions. */
+function progOf(name){const k=norm(name);const pts=[];
+ for(const s of sorted()){const e=s.ex.find(x=>norm(x.n)===k);const st=(e?.s||[]).map(t=>({w:num(t.w),r:num(t.r)})).filter(t=>t.r>0);if(st.length)pts.push({date:s.date,st})}
+ const kg=pts.some(p=>p.st.some(t=>t.w>0));const val=t=>kg?(t.w?e1rm(t.w,t.r):0):t.r;
+ const sr=pts.map(p=>{const b=p.st.reduce((a,t)=>val(t)>val(a)?t:a);return{date:p.date,v:val(b),b}}).filter(p=>p.v>0);
+ return{n:name,sr,ch:sr.length>1?(sr[sr.length-1].v/sr[0].v-1)*100:null}}
+const avgCh=a=>{const v=a.map(x=>x.ch).filter(x=>x!==null);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
+const chDir=c=>Math.round(c)>0?'up':Math.round(c)<0?'dn':'';
+const chTxt=c=>{const r=Math.round(c);return r>0?'+'+r+' %':r<0?'−'+-r+' %':'Igual'};
+const setTxt=b=>b.w?fmt(b.w)+' kg × '+b.r:b.r+(b.r===1?' repetició':' repeticions');
+const dayTxt=d=>d===today()?'Avui':cap(sdate(d));
+let progEx=[];
 function renderProg(){
- const withData=new Set(exNames().map(x=>norm(x.n)));
- if(!withData.size){$('#mchips').innerHTML=$('#chips').innerHTML='';$('#progBody').innerHTML='<div class="empty">Quan hagis desat algunes sessions, aquí veuràs com evoluciona cada exercici.</div>';return}
- const ms=[];for(const x of exNames()){const m=muscleOf(x.n);if(!ms.some(y=>norm(y)===norm(m)))ms.push(m)}
- const order=muscles().map(m=>norm(m.m));ms.sort((a,b)=>(order.indexOf(norm(a))+1||99)-(order.indexOf(norm(b))+1||99));
- if(!ms.some(m=>norm(m)===norm(curM)))curM=ms[0];
- const exs=exNames().filter(x=>norm(muscleOf(x.n))===norm(curM));
- if(!exs.some(x=>norm(x.n)===norm(cur)))cur=exs[0].n;
- $('#mchips').innerHTML=ms.map(m=>`<button aria-pressed="${norm(m)===norm(curM)}" data-m="${esc(m)}">${esc(m)}</button>`).join('');
- $('#chips').innerHTML=exs.map(x=>`<button aria-pressed="${norm(x.n)===norm(cur)}" data-n="${esc(x.n)}">${esc(x.n)}</button>`).join('');
- const sr=series(cur);const first=sr[0],last=sr[sr.length-1];
- const best=sr.reduce((a,p)=>p.e1rm>a.e1rm?p:a,sr[0]);
- const topW=Math.max(...sr.map(p=>p.top));
- const ch=first.e1rm?((last.e1rm-first.e1rm)/first.e1rm*100):0;
- const goal=catOf(cur)?.goal;
- $('#progBody').innerHTML=`
-  <h2 id="progTitle">${esc(cur)}: ${sr.length>1?(ch>=0?'+':'')+fmt(ch)+' % de força des del '+esc(sdate(first.date)):'primera sessió apuntada'}</h2>
-  ${goal?`<div class="toast" style="display:inline-block">Objectiu: ${esc(goal)}</div>`:''}
-  <div class="stats">
-   <div class="stat hot"><b>${fmt(best.e1rm)} kg</b><span>millor 1RM estimat (${esc(fmt(best.bs.w))}×${esc(best.bs.r)})</span></div>
-   <div class="stat"><b>${fmt(topW)} kg</b><span>pes màxim mogut</span></div>
-   <div class="stat"><b>${last.bs?esc(fmt(last.bs.w))+'×'+esc(last.bs.r):'–'}</b><span>millor sèrie l'últim dia</span></div>
-   <div class="stat"><b>${sr.length}</b><span>sessions</span></div>
-  </div>
-  <div class="seg" role="group" aria-label="Mètrica">
-   ${[['e1rm','1RM estimat'],['top','Pes màxim'],['vol','Volum']].map(([k,l])=>`<button data-k="${k}" aria-pressed="${metric===k}">${l}</button>`).join('')}
-  </div>
-  <svg id="chart" role="img" aria-label="Gràfic de progrés"></svg>
-  <p class="mut">Toca un punt del gràfic per veure les sèries d'aquell dia. 1RM estimat amb la fórmula d'Epley a partir de la millor sèrie de cada dia; volum = pes × repeticions.</p>
-  <div class="lg"><h3>Totes les sessions de ${esc(cur)}</h3>${logOf(cur)}</div>`;
- const svg=$('#chart');const ro=new ResizeObserver(()=>draw(svg,sr));ro.observe(svg);
+ const gs=[];for(const x of exNames()){const p=progOf(x.n);if(!p.sr.length)continue;const m=muscleOf(x.n);let g=gs.find(y=>norm(y.m)===norm(m));if(!g)gs.push(g={m,ex:[]});g.ex.push(p)}
+ const order=muscles().map(m=>norm(m.m));gs.sort((a,b)=>(order.indexOf(norm(a.m))+1||99)-(order.indexOf(norm(b.m))+1||99));
+ const g=gs.find(x=>norm(x.m)===norm(curM));if(!g)curM='';
+ $('#hT').textContent=g?cap(g.m):TT.prog;
+ if(!gs.length){$('#progBody').innerHTML='<div class="empty">Quan hagis desat algunes sessions, aquí veuràs com millores.</div>';return}
+ if(g){progEx=g.ex;
+  $('#progBody').innerHTML=`<button class="pback" id="pBack">${CHEV}Tots els músculs</button>`+g.ex.map((p,i)=>{const l=p.sr[p.sr.length-1],one=p.sr.length<2,goal=catOf(p.n)?.goal;
+   return `<div class="pex"><div class="pexh"><div><h3>${esc(p.n)}</h3><div class="big" id="pB${i}">${esc(setTxt(l.b))}</div><div class="day" id="pD${i}">${esc(dayTxt(l.date))}</div></div>${one?'':`<span class="bdg ${chDir(p.ch)}">${chTxt(p.ch)}</span>`}</div>${goal?`<div class="day">Objectiu: ${esc(goal)}</div>`:''}${one?'<div class="day" style="margin-top:10px">El pròxim dia que el facis veuràs si has millorat.</div>':`<svg class="pl" data-i="${i}" role="img" aria-label="${esc(p.n)}: ${chTxt(p.ch)} des del primer dia"></svg><div class="pdts"><span>${esc(sdate(p.sr[0].date))}</span><span>${esc(sdate(l.date))}</span></div>`}</div>`}).join('');
+  drawProg();return}
+ const all=avgCh(gs.flatMap(x=>x.ex));
+ $('#progBody').innerHTML=`<div class="phero">${all===null?'<b class="tx">Bon començament!</b><span>Quan repeteixis un exercici, aquí veuràs quant has millorat.</span>':`<b>${chTxt(all)}</b><span>de força des que vas començar</span>`}</div>
+  <div class="mus">${gs.map(x=>{const c=avgCh(x.ex);return `<button data-pm="${esc(x.m)}">${musImg(x.m)}<div class="mt"><b>${esc(cap(x.m))}</b>${c===null?'<span class="pc no">Primer dia fet</span>':`<span class="pc ${chDir(c)}">${chTxt(c)}</span>`}</div></button>`}).join('')}</div>`;
 }
-function logOf(name){const k=norm(name);let best=0;const rows=[];
- for(const s of sorted()){const e=s.ex.find(x=>norm(x.n)===k);if(!e||!e.s.length)continue;const v=Math.max(...e.s.map(t=>e1rm(num(t.w),num(t.r))));const pr=best>0&&v>best;if(v>best)best=v;rows.push({d:s.date,e,pr})}
- return rows.reverse().map(r=>`<div class="lr" data-d="${r.d}"><span class="d">${esc(cap(fdate(r.d)))}${r.pr?'<em>rècord</em>':''}</span><span class="cells">${cellsOf(r.e)}</span></div>`).join('')}
-function draw(svg,sr){
- const W=svg.clientWidth,H=280,L=44,R=14,T=16,B=28;if(!W)return;
- const ys=sr.map(p=>p[metric]);let mn=Math.min(...ys),mx=Math.max(...ys);
- if(mn===mx){mn-=5;mx+=5}const pv=(mx-mn)*.12;mn=Math.max(0,mn-pv);mx+=pv;
- const t0=pd(sr[0].date).getTime(),t1=pd(sr[sr.length-1].date).getTime();
- const x=d=>sr.length===1||t1===t0?(L+W-R)/2:L+(pd(d).getTime()-t0)/(t1-t0)*(W-L-R);
- const y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
- let g='';
- for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
- const nl=Math.min(sr.length,Math.max(2,Math.floor(W/90)));
- for(let i=0;i<nl;i++){const p=sr[Math.round(i*(sr.length-1)/((nl-1)||1))];const lb=t1-t0>300*864e5?pd(p.date).toLocaleDateString('ca-ES',{month:'short'}).replace(/^de /,'').replace('.','')+' '+p.date.slice(2,4):sdate(p.date);const an=nl>1&&i===0?'start':nl>1&&i===nl-1?'end':'middle';g+=`<text x="${x(p.date)}" y="${H-8}" text-anchor="${an}">${esc(lb)}</text>`}
- let best=-1;const pts=sr.map(p=>{const pr=p[metric]>best;if(pr)best=p[metric];return{X:x(p.date),Y:y(p[metric]),pr,v:p[metric],d:p.date}});
- g+=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3191f" stop-opacity=".4"/><stop offset="1" stop-color="#e3191f" stop-opacity="0"/></linearGradient></defs>`;
- if(pts.length>1)g+=`<polygon fill="url(#cg)" points="${pts[0].X},${H-B} ${pts.map(p=>p.X+','+p.Y).join(' ')} ${pts[pts.length-1].X},${H-B}"/>`;
- g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p=>p.X+','+p.Y).join(' ')}"/>`;
- g+=pts.map(p=>`<circle cx="${p.X}" cy="${p.Y}" r="${p.pr?6:4}" fill="${p.pr?'var(--acc)':'var(--card)'}" stroke="${p.pr?'#fff':'var(--acc)'}" stroke-width="2.5"><title>${esc(sdate(p.d))}: ${fmt(p.v)} kg${p.pr?' (rècord)':''}</title></circle><circle class="hit" data-d="${p.d}" cx="${p.X}" cy="${p.Y}" r="16" fill="transparent" style="cursor:pointer"/>`).join('');
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+function drawProg(){document.querySelectorAll('#progBody svg.pl').forEach(v=>drawLine(v,progEx[v.dataset.i].sr))}
+function drawLine(svg,sr,sel=sr.length-1){
+ const W=svg.clientWidth,H=120,P=10;if(!W)return;
+ const vs=sr.map(p=>p.v);let mn=Math.min(...vs),mx=Math.max(...vs);{const f=mx*.12-(mx-mn);if(f>0){mn-=f/2;mx+=f/2}}const t0=+pd(sr[0].date),t1=+pd(sr[sr.length-1].date);
+ const pts=sr.map((p,i)=>[P+(t1>t0?(pd(p.date)-t0)/(t1-t0):i/(sr.length-1))*(W-2*P),P+(1-(p.v-mn)/(mx-mn))*(H-2*P-8)]);
+ const ln=pts.map(p=>p.join()).join(' '),[sx,sy]=pts[sel],id='pg'+svg.dataset.i;
+ svg._x=pts.map(p=>p[0]);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3191f" stop-opacity=".35"/><stop offset="1" stop-color="#e3191f" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#${id})" points="${pts[0][0]},${H} ${ln} ${pts[pts.length-1][0]},${H}"/><polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${ln}"/>${sel<sr.length-1?`<line x1="${sx}" x2="${sx}" y1="0" y2="${H}" stroke="var(--mut)" stroke-dasharray="3 4"/>`:''}<circle cx="${sx}" cy="${sy}" r="7" fill="var(--acc)" stroke="var(--card)" stroke-width="3"/>`;
 }
-$('#mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){curM=b.dataset.m;cur='';renderProg()}});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.n;renderProg()}});
-$('#progBody').addEventListener('click',e=>{const hc=e.target.closest('.hit');if(hc){const r=document.querySelector(`.lr[data-d="${hc.dataset.d}"]`);if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('hi');setTimeout(()=>r.classList.remove('hi'),1800)}return}const b=e.target.closest('[data-k]');if(b){metric=b.dataset.k;renderProg()}});
+function pickPoint(e){const v=e.target.closest?.('svg.pl');if(!v||!v._x||(e.type==='pointermove'&&!e.buttons))return;
+ const x=e.clientX-v.getBoundingClientRect().left,i=v.dataset.i,sr=progEx[i].sr;let k=0;v._x.forEach((q,j)=>{if(Math.abs(q-x)<Math.abs(v._x[k]-x))k=j});
+ $('#pB'+i).textContent=setTxt(sr[k].b);$('#pD'+i).textContent=dayTxt(sr[k].date);drawLine(v,sr,k)}
+$('#progBody').addEventListener('pointerdown',pickPoint);$('#progBody').addEventListener('pointermove',pickPoint);
+$('#progBody').addEventListener('click',e=>{const m=e.target.closest('[data-pm]');if(m){curM=m.dataset.pm;renderProg();scrollTo(0,0)}else if(e.target.closest('#pBack')){curM='';renderProg();scrollTo(0,0)}});
+addEventListener('resize',()=>{if(!$('#s-prog').hidden)drawProg()});
 
 /* ---------- history ---------- */
 let pendingDel=null;
@@ -881,7 +864,7 @@ const WHY=`<ul class='why'>
 const PROG=`<ol class='why'>
 <li><b>Doble progressió.</b> Cada exercici té un rang de repeticions (per exemple, 8–12). Tria un pes amb què arribis a la part baixa del rang amb el RIR indicat, i cada setmana intenta fer alguna repetició més.</li>
 <li>Quan arribis a la part alta del rang en totes les sèries, puja el mínim pes possible i torna a començar per la part baixa.</li>
-<li>A la pestanya Progrés pots veure si l’1RM estimat puja. Si un exercici porta 3 setmanes estancat, canvia’l per un altre del mateix múscul.</li>
+<li>A la pestanya Progrés pots veure si la força puja. Si un exercici porta 3 setmanes estancat, canvia’l per un altre del mateix múscul.</li>
 <li>Si ets principiant, les primeres 2–3 setmanes queda’t a 2–3 RIR per aprendre bé la tècnica.</li>
 <li>Si acumules molta fatiga i rendeixes menys diverses sessions seguides, fes una setmana amb la meitat de sèries.</li>
 </ol>`;
@@ -975,7 +958,7 @@ $('#impF').addEventListener('change',async e=>{
 const TT={gall:'El teu gall',log:'Avui',prog:'Progrés',hist:'Historial',rut:'Rutina'};
 $('#hDate').textContent=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
 $('#liveB').addEventListener('click',()=>tab('log'));
-function tab(k){for(const t of['log','prog','gall','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}$('#hT').textContent=TT[k];$('#hStats').hidden=k!=='log';scrollTo(0,0);live();if(k==='gall')renderGall();if(k==='prog')renderProg();if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
+function tab(k){for(const t of['log','prog','gall','hist','rut']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#s-'+t).hidden=t!==k}$('#hT').textContent=TT[k];$('#hStats').hidden=k!=='log';scrollTo(0,0);live();if(k==='gall')renderGall();if(k==='prog'){curM='';renderProg()}if(k==='hist')renderHist();if(k==='log')renderDraft();if(k==='rut')renderRut()}
 for(const t of['log','prog','gall','hist','rut'])$('#t-'+t).addEventListener('click',()=>tab(t));
 function renderAll(){header();if(!$('#s-gall').hidden)renderGall();if(!$('#s-prog').hidden)renderProg();if(!$('#s-rut').hidden)renderRut();if(!$('#s-hist').hidden)renderHist();if(!$('#s-log').hidden){if(document.activeElement?.closest?.('#draft'))renderMus();else renderDraft()}}
 renderDraft();header();
