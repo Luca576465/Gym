@@ -561,19 +561,21 @@ $('#saveS').addEventListener('click',async()=>{
 function msg(t){$('#msg').innerHTML=`<div class="toast">${t}</div>`;setTimeout(()=>{$('#msg').innerHTML=''},5000)}
 
 /* ---------- progress ---------- */
-const GALLT=[0,4,9,15,22,30,39,49];
+const GALLT=[0,4,9,12,15,22,26,30,39,49],GALLN=GALLT.length;
+/* fitxer de cada nivell: 3b i 5b són els que es van afegir entremig */
+const GALLF=['1','2','3','3b','4','5','5b','6','7','8'];const gallF=l=>'gall/gall-'+GALLF[l-1];
 function gallLevel(){const lim=new Date();lim.setDate(lim.getDate()-89);const from=ymd(lim);
  const n=new Set(sessions.map(x=>x.date).filter(d=>d&&d>=from&&d<=today())).size;
- let l=0;while(l<7&&n>=GALLT[l+1])l++;return{l:l+1,n}}
+ let l=0;while(l<GALLN-1&&n>=GALLT[l+1])l++;return{l:l+1,n}}
 let gall3={},gallSee=0;const isCreator=()=>{try{return localStorage.getItem('gym.creador')==='1'}catch(e){return false}};
 function renderGall(){const{l:real,n}=gallLevel();const cr=isCreator();if(!cr)gallSee=0;const l=gallSee||real;
- $('#gallC').hidden=!cr;if(cr)$('#gallC').innerHTML='<button aria-pressed="'+(!gallSee)+'" data-gl="0">El meu</button>'+Array.from({length:8},(_,i)=>`<button aria-pressed="${gallSee===i+1}" data-gl="${i+1}">${i+1}</button>`).join('');
- if(!$('#s-gall').hidden)$('#hT').textContent='Nivell '+l+' de 8';
+ $('#gallC').hidden=!cr;if(cr)$('#gallC').innerHTML='<button aria-pressed="'+(!gallSee)+'" data-gl="0">El meu</button>'+Array.from({length:GALLN},(_,i)=>`<button aria-pressed="${gallSee===i+1}" data-gl="${i+1}">${i+1}</button>`).join('');
+ if(!$('#s-gall').hidden)$('#hT').textContent='Nivell '+l+' de '+GALLN;
  $('#gallT').textContent=n===1?'1 entrenament en els últims 90 dies.':n+' entrenaments en els últims 90 dies.';
- $('#gallB').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
- const f=l<8?GALLT[l]-n:0;
- $('#gallH').textContent=l<8?`Et ${f===1?'falta 1 entrenament':'falten '+f+' entrenaments'} per al nivell ${l+1}. Si deixes d'entrenar, es va afluixant.`:'Nivell màxim! Si deixes d\'entrenar, es va afluixant.';if(gallSee)$('#gallH').textContent='Vista prèvia de creador. El teu gall de veritat és al nivell '+real+'.';
- const img=$('#gallImg');if(!img.src.endsWith('gall-'+l+'.webp'))img.src='gall/gall-'+l+'.webp';img.alt='Gall al nivell '+l;
+ $('#gallB').innerHTML=Array.from({length:GALLN},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
+ const f=l<GALLN?GALLT[l]-n:0;
+ $('#gallH').textContent=l<GALLN?`Et ${f===1?'falta 1 entrenament':'falten '+f+' entrenaments'} per al nivell ${l+1}. Si deixes d'entrenar, es va afluixant.`:'Nivell màxim! Si deixes d\'entrenar, es va afluixant.';if(gallSee)$('#gallH').textContent='Vista prèvia de creador. El teu gall de veritat és al nivell '+real+'.';
+ const img=$('#gallImg');if(!img.src.endsWith(gallF(l)+'.webp'))img.src=gallF(l)+'.webp';img.alt='Gall al nivell '+l;
  gall3.want=l;gall3d()}
 async function gall3d(){
  if(gall3.fail)return;
@@ -622,7 +624,7 @@ async function gall3d(){
   }
   const l=gall3.want;if(gall3.l===l)return;gall3.l=l;
   let o=gall3.cache[l];
-  if(!o){let g;try{g=await gall3.ld.loadAsync('gall/gall-'+l+'.glb')}catch(e){/* sense model d'aquest nivell: es veu la seva imatge */if(gall3.l===l){gall3.l=0;gall3.box.classList.remove('r3d')}return}o=g.scene;
+  if(!o){let g;try{g=await gall3.ld.loadAsync(gallF(l)+'.glb')}catch(e){/* sense model d'aquest nivell: es veu la seva imatge */if(gall3.l===l){gall3.l=0;gall3.box.classList.remove('r3d')}return}o=g.scene;
    const b=new gall3.T.Box3().setFromObject(o),c=b.getCenter(new gall3.T.Vector3()),h=b.max.y-b.min.y;
    o.position.sub(c);const p=new gall3.T.Group();p.add(o);p.scale.setScalar(2/h);o=gall3.cache[l]=p}
   if(gall3.l!==l)return;
