@@ -7,3 +7,4 @@
 - Els canvis es fan i es pugen directament a `main`, sense pull request, perquè arribin al mòbil en un minut o dos (GitHub Pages publica sol).
 - Després de cada canvi, digues a en Luca en quina versió queda l'app (p. ex. "Ara és la versió 5").
 - Si canvia la icona, canvia també el nom dels fitxers (icon-v3...) perquè el mòbil no faci servir la vella.
+- El gall de Progrés: models a gall/gall-1..8.glb (Meshy, comprimits amb gltf-transform: webp 1024 + meshopt) i imatges de reserva gall-N.webp. Three.js ve de jsDelivr per importmap; si no carrega, es veu la imatge. Nivell = entrenaments (dies diferents) dels últims 90 dies, llindars a GALLT.

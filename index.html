@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gym">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
@@ -178,8 +179,21 @@ details[open]>summary::after{transform:rotate(45deg)}
 #chart{width:100%;height:280px;display:block;margin-top:12px;background:var(--card);border-radius:20px}
 #chart text{font-size:12px;fill:var(--mut)}
 #progTitle{font-size:clamp(24px,4vw,32px);margin:18px 0 0}
+#gall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:center;background:radial-gradient(circle at 30% 45%,var(--acc2),var(--card) 70%);border-radius:24px;padding:8px 16px 8px 8px;margin:4px 0 18px}
+@media(max-width:520px){#gall{grid-template-columns:1fr;padding:8px 16px 16px}}
+#gallV{position:relative;height:300px}
+#gallV img,#gallV canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#gallV canvas{touch-action:pan-y;cursor:grab}
+#gallV img{border-radius:18px;transition:opacity .4s}#gallV.r3d img{opacity:0}
+#gall .gk{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+#gall h2{font:800 30px/1.05 Archivo,sans-serif;margin:2px 0 6px}
+#gall p{margin:0 0 10px;color:var(--sub);font-size:15px}
+.gbar{display:flex;gap:4px;margin:10px 0 8px}.gbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}.gbar i.on{background:var(--acc)}
+#gall small{color:var(--mut);font-size:13px;display:block}
+
 </style>
 <section id="s-prog" hidden>
+ <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><span class="gk">El teu gall</span><h2 id="gallN">Nivell 1</h2><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
  <div class="chips" id="mchips"></div>
  <div class="chips" id="chips"></div>
  <div id="progBody"></div>
@@ -520,7 +534,47 @@ $('#saveS').addEventListener('click',async()=>{
 function msg(t){$('#msg').innerHTML=`<div class="toast">${t}</div>`;setTimeout(()=>{$('#msg').innerHTML=''},5000)}
 
 /* ---------- progress ---------- */
+const GALLT=[0,4,9,15,22,30,39,49];
+function gallLevel(){const lim=new Date();lim.setDate(lim.getDate()-89);const from=ymd(lim);
+ const n=new Set(sessions.map(x=>x.date).filter(d=>d&&d>=from&&d<=today())).size;
+ let l=0;while(l<7&&n>=GALLT[l+1])l++;return{l:l+1,n}}
+let gall3={};
+function renderGall(){const{l,n}=gallLevel();
+ $('#gallN').textContent='Nivell '+l+' de 8';
+ $('#gallT').textContent=n===1?'1 entrenament en els últims 90 dies.':n+' entrenaments en els últims 90 dies.';
+ $('#gallB').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
+ const f=l<8?GALLT[l]-n:0;
+ $('#gallH').textContent=l<8?`Et ${f===1?'falta 1 entrenament':'falten '+f+' entrenaments'} per al nivell ${l+1}. Si deixes d'entrenar, es va afluixant.`:'Nivell màxim! Si deixes d\'entrenar, es va afluixant.';
+ const img=$('#gallImg');if(!img.src.endsWith('gall-'+l+'.webp'))img.src='gall/gall-'+l+'.webp';img.alt='Gall al nivell '+l;
+ gall3.want=l;gall3d()}
+async function gall3d(){
+ if(gall3.fail)return;
+ try{
+  if(!gall3.T){if(gall3.loading)return;gall3.loading=true;
+   const[T,{GLTFLoader},{OrbitControls},{MeshoptDecoder},{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js'),import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/environments/RoomEnvironment.js')]);
+   const box=$('#gallV'),r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;
+   box.appendChild(r.domElement);
+   const sc=new T.Scene();sc.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+   const dl=new T.DirectionalLight(0xffffff,1.4);dl.position.set(2,3,4);sc.add(dl);
+   const cam=new T.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,0.15,4.3);
+   const oc=new OrbitControls(cam,r.domElement);oc.enableZoom=false;oc.enablePan=false;oc.autoRotate=true;oc.autoRotateSpeed=1.2;oc.enableDamping=true;oc.minPolarAngle=oc.maxPolarAngle=Math.PI/2-0.03;
+   r.domElement.style.touchAction='pan-y';
+   const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
+   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.round(w*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}};
+   r.setAnimationLoop(()=>{if($('#s-prog').hidden||document.hidden||!gall3.obj)return;size();oc.update();r.render(sc,cam)});
+   gall3={...gall3,T,sc,ld,box,cache:{},loading:false};
+  }
+  const l=gall3.want;if(gall3.l===l)return;gall3.l=l;
+  let o=gall3.cache[l];
+  if(!o){const g=await gall3.ld.loadAsync('gall/gall-'+l+'.glb');o=g.scene;
+   const b=new gall3.T.Box3().setFromObject(o),c=b.getCenter(new gall3.T.Vector3()),h=b.max.y-b.min.y;
+   o.position.sub(c);const p=new gall3.T.Group();p.add(o);p.scale.setScalar(2/h);o=gall3.cache[l]=p}
+  if(gall3.l!==l)return;
+  if(gall3.obj)gall3.sc.remove(gall3.obj);gall3.sc.add(o);gall3.obj=o;gall3.box.classList.add('r3d');
+ }catch(e){gall3.fail=true;gall3.loading=false;console.warn('Gall 3D no disponible',e)}
+}
 function renderProg(){
+ renderGall();
  const withData=new Set(exNames().map(x=>norm(x.n)));
  if(!withData.size){$('#mchips').innerHTML=$('#chips').innerHTML='';$('#progBody').innerHTML='<div class="empty">Quan hagis desat algunes sessions, aquí veuràs com evoluciona cada exercici.</div>';return}
  const ms=[];for(const x of exNames()){const m=muscleOf(x.n);if(!ms.some(y=>norm(y)===norm(m)))ms.push(m)}
@@ -872,7 +926,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=9;
+{const APPV=10;
  $('#ver').textContent='Versió '+APPV;
  async function checkUpdate(){
   if(document.hidden||document.activeElement?.matches?.('input,textarea,select'))return;
