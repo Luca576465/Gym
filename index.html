@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quadern de gimnàs</title>
+<title>Barbell Bird</title>
 <meta name="theme-color" content="#18181b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Gym">
+<meta name="apple-mobile-web-app-title" content="Barbell Bird">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-v2.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
+<link rel="icon" href="icon-v3.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v3.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -975,7 +975,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=14;
+{const APPV=15;
  $('#ver').textContent='Versió '+APPV;
  {let c=0,t=0;$('#ver').addEventListener('click',()=>{const now=Date.now();c=now-t<1000?c+1:1;t=now;if(c>=7){c=0;const on=!isCreator();try{localStorage.setItem('gym.creador',on?'1':'0')}catch(e){}renderGall();msg(on?'Mode creador activat: a la pestanya Gall pots veure tots els nivells.':'Mode creador desactivat.')}});}
  $('#gallC').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;gallSee=+b.dataset.gl;renderGall()});

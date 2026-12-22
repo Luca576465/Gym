@@ -1,4 +1,4 @@
-# Quadern de gimnàs
+# Barbell Bird
 
 App per apuntar entrenaments de gimnàs per músculs, veure el progrés de cada exercici i crear una rutina d'hipertròfia.
 
