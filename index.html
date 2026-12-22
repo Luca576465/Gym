@@ -185,7 +185,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 #gallV{position:relative;height:min(60vh,540px);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%),radial-gradient(ellipse 75% 95% at 50% 45%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 72%,transparent 100%),radial-gradient(ellipse 75% 95% at 50% 45%,#000 70%,transparent 100%);mask-composite:intersect}
 #gall::before{content:'';position:absolute;left:0;right:0;top:-10px;height:min(70vh,620px);background:radial-gradient(ellipse 60% 45% at 50% 62%,rgba(227,25,31,.16),transparent 70%);pointer-events:none}
 #gall{position:relative}
-#gall>div:last-child{position:relative;margin-top:-28px}
+#gall>div:last-child{position:relative;margin-top:14px}
 #gallV img,#gallV canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #gallV canvas{touch-action:pan-y;cursor:grab}
 #gallV img{padding:8% 10% 14%;transition:opacity .4s;filter:drop-shadow(0 18px 24px rgba(227,25,31,.45))}#gallV.r3d img{opacity:0}
@@ -198,7 +198,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 
 </style>
 <section id="s-gall" hidden>
- <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><h2 id="gallN">Nivell 1</h2><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><div class="chips" id="gallC" hidden></div><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
+ <div id="gall"><div id="gallV"><img id="gallImg" alt=""></div><div><p id="gallT"></p><div class="gbar" id="gallB"></div><small id="gallH"></small><div class="chips" id="gallC" hidden></div><small>Gira'l arrossegant-lo cap als costats.</small></div></div>
 </section>
 
 <section id="s-prog" hidden>
@@ -549,7 +549,7 @@ function gallLevel(){const lim=new Date();lim.setDate(lim.getDate()-89);const fr
 let gall3={},gallSee=0;const isCreator=()=>{try{return localStorage.getItem('gym.creador')==='1'}catch(e){return false}};
 function renderGall(){const{l:real,n}=gallLevel();const cr=isCreator();if(!cr)gallSee=0;const l=gallSee||real;
  $('#gallC').hidden=!cr;if(cr)$('#gallC').innerHTML='<button aria-pressed="'+(!gallSee)+'" data-gl="0">El meu</button>'+Array.from({length:8},(_,i)=>`<button aria-pressed="${gallSee===i+1}" data-gl="${i+1}">${i+1}</button>`).join('');
- $('#gallN').textContent='Nivell '+l+' de 8';
+ if(!$('#s-gall').hidden)$('#hT').textContent='Nivell '+l+' de 8';
  $('#gallT').textContent=n===1?'1 entrenament en els últims 90 dies.':n+' entrenaments en els últims 90 dies.';
  $('#gallB').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
  const f=l<8?GALLT[l]-n:0;
@@ -959,7 +959,7 @@ $('#impF').addEventListener('change',async e=>{
 });
 
 /* ---------- auto-update ---------- */
-{const APPV=13;
+{const APPV=14;
  $('#ver').textContent='Versió '+APPV;
  {let c=0,t=0;$('#ver').addEventListener('click',()=>{const now=Date.now();c=now-t<1000?c+1:1;t=now;if(c>=7){c=0;const on=!isCreator();try{localStorage.setItem('gym.creador',on?'1':'0')}catch(e){}renderGall();msg(on?'Mode creador activat: a la pestanya Gall pots veure tots els nivells.':'Mode creador desactivat.')}});}
  $('#gallC').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;gallSee=+b.dataset.gl;renderGall()});
