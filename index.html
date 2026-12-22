@@ -171,8 +171,11 @@ details[open]>summary::after{transform:rotate(45deg)}
 .phero b{display:block;font:800 68px/1 Archivo,sans-serif;letter-spacing:-.03em}
 .phero b.tx{font-size:32px;letter-spacing:-.01em;line-height:1.1}
 .phero span{display:block;color:var(--mut);font-size:16px;margin-top:6px}
-.mus button .pc{display:block;font:800 26px/1.1 Archivo,sans-serif;color:#fff;margin-top:3px}
-.mus button .pc.up{color:#4ade80}.mus button .pc.dn{color:#fbbf24}.mus button .pc.no{font:500 14px/1.4 Inter,sans-serif;color:#b9b9c0}
+.pc{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;border-radius:20px;padding:7px 11px 7px 8px;background:rgba(var(--t),.07);color:var(--ink)}
+.mus button .pc{padding:0;background:none;color:#fff;font-size:17px;font-weight:600;gap:5px;margin-top:7px}.mus button .pc svg{width:17px;height:17px}
+.pc.eq{padding-left:11px}.pc svg{flex:none;width:15px;height:15px}
+.pc.up svg{color:#5fd39a}.pc.dn svg{color:#f0b557}
+:root.light .pex .pc.up svg{color:#15803d}:root.light .pex .pc.dn svg{color:#a16207}
 .pback{display:inline-flex;align-items:center;gap:4px;background:transparent;padding:0 12px 0 0;color:var(--acc);margin:-4px 0 0 -6px}
 .pback svg{transform:rotate(90deg)}
 .pex{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}
@@ -188,9 +191,6 @@ details[open]>summary::after{transform:rotate(45deg)}
 .sxs b{display:block;font:800 21px/1.2 Archivo,sans-serif;white-space:nowrap}
 .sxs span{font-size:14px;color:var(--sub)}
 .pex .day{color:var(--mut);font-size:14px;margin-top:2px}
-.bdg{flex:none;font:800 17px/1 Archivo,sans-serif;border-radius:20px;padding:8px 12px;background:rgba(var(--t),.08);color:var(--ink)}
-.bdg.up{background:rgba(34,197,94,.16);color:#4ade80}.bdg.dn{background:rgba(245,158,11,.16);color:#fbbf24}
-:root.light .bdg.up{color:#166534}:root.light .bdg.dn{color:#854d0e}
 .pex svg.pl{width:100%;height:150px;display:block;margin-top:10px;cursor:pointer;touch-action:pan-y}
 .pdts{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
 #gall{display:grid;grid-template-columns:1fr;gap:4px;margin:0 -16px 18px;text-align:center}
@@ -219,6 +219,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 </section>
 
 <style>
+.htot{display:flex;align-items:baseline;gap:10px;margin:10px 0 18px}.htot b{font:800 52px/1 Archivo,sans-serif;letter-spacing:-.03em}.htot span{color:var(--mut);font-size:16px}
 #hfil{margin:4px 0 8px}#hfil button{text-transform:uppercase;font-family:Archivo,sans-serif}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin:10px 0 18px}
 .mo{width:100%;display:flex;align-items:center;gap:10px;background:var(--card);padding:0 14px;margin-top:10px;border-radius:16px;color:var(--ink);text-align:start}
@@ -281,6 +282,7 @@ textarea{min-height:200px;padding:10px;margin:10px 0}
 .alts .tg button:hover{border-color:var(--acc)}
 </style>
 <section id="s-hist" hidden>
+ <div class="htot" id="hTot" hidden></div>
  <details id="dades">
   <summary>Les meves dades</summary>
   <p class="mut">Les dades es guarden només en aquest dispositiu. Fes-ne una còpia de tant en tant, o fes-la servir per passar-les a un altre mòbil o ordinador.</p>
@@ -623,6 +625,7 @@ const avgCh=a=>{const v=a.map(x=>x.ch).filter(x=>x!==null);return v.length?v.red
 const chDir=c=>Math.round(c)>0?'up':Math.round(c)<0?'dn':'';
 const chTxt=c=>{const r=Math.round(c);return r>0?'+'+r+' %':r<0?'−'+-r+' %':'Igual'};
 const SCOL=['#e3191f','#3987e5','#c98500','#9085e9'];const scol=i=>SCOL[i]||'var(--mut)';
+const pill=c=>{const d=chDir(c)||'eq';return `<span class="pc ${d}" aria-label="${chTxt(c)}">${d==='eq'?'':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d==='up'?'M7 17L17 7M8.5 7H17v8.5':'M7 7l10 10M17 8.5V17H8.5'}"/></svg>`}${d==='eq'?'Igual':Math.abs(Math.round(c))+' %'}</span>`};
 const setsHtml=(p,k=null)=>p.ss.map((t,i)=>`<button data-s="${i}" aria-pressed="${k===i}"><small><i style="background:${scol(i)}"></i>Sèrie ${i+1}</small>${t.w?`<b>${fmt(t.w)} kg</b><span>× ${fmt(t.r)}</span>`:`<b>${fmt(t.r)}</b><span>${t.r===1?'repetició':'repeticions'}</span>`}</button>`).join('');
 const dayTxt=d=>d===today()?'Avui':cap(sdate(d));
 let progEx=[];
@@ -634,11 +637,11 @@ function renderProg(){
  if(!gs.length){$('#progBody').innerHTML='<div class="empty">Quan hagis desat algunes sessions, aquí veuràs com millores.</div>';return}
  if(g){progEx=g.ex;
   $('#progBody').innerHTML=`<button class="pback" id="pBack">${CHEV}Tots els músculs</button>`+g.ex.map((p,i)=>{const l=p.sr[p.sr.length-1],one=p.sr.length<2,goal=catOf(p.n)?.goal;
-   return `<div class="pex"><div class="pexh"><div><h3>${esc(p.n)}</h3><div class="day" id="pD${i}">${esc(dayTxt(l.date))}</div></div>${one?'':`<span class="bdg ${chDir(p.ch)}">${chTxt(p.ch)}</span>`}</div><div class="sxs" id="pB${i}">${setsHtml(l)}</div>${goal?`<div class="day">Objectiu: ${esc(goal)}</div>`:''}${one?'<div class="day" style="margin-top:10px">El pròxim dia que el facis veuràs si has millorat.</div>':`<svg class="pl" data-i="${i}" role="img" aria-label="${esc(p.n)}: ${chTxt(p.ch)} des del primer dia"></svg><div class="pdts"><span>${esc(sdate(p.sr[0].date))}</span><button data-all="${i}" id="pA${i}" hidden>Mostra totes</button><span>${esc(sdate(l.date))}</span></div>`}</div>`}).join('');
+   return `<div class="pex"><div class="pexh"><div><h3>${esc(p.n)}</h3><div class="day" id="pD${i}">${esc(dayTxt(l.date))}</div></div>${one?'':pill(p.ch)}</div><div class="sxs" id="pB${i}">${setsHtml(l)}</div>${goal?`<div class="day">Objectiu: ${esc(goal)}</div>`:''}${one?'<div class="day" style="margin-top:10px">El pròxim dia que el facis veuràs si has millorat.</div>':`<svg class="pl" data-i="${i}" role="img" aria-label="${esc(p.n)}: ${chTxt(p.ch)} des del primer dia"></svg><div class="pdts"><span>${esc(sdate(p.sr[0].date))}</span><button data-all="${i}" id="pA${i}" hidden>Mostra totes</button><span>${esc(sdate(l.date))}</span></div>`}</div>`}).join('');
   drawProg();return}
  const all=avgCh(gs.flatMap(x=>x.ex));
  $('#progBody').innerHTML=`<div class="phero">${all===null?'<b class="tx">Bon començament!</b><span>Quan repeteixis un exercici, aquí veuràs quant has millorat.</span>':`<b>${chTxt(all)}</b><span>de força des que vas començar</span>`}</div>
-  <div class="mus">${gs.map(x=>{const c=avgCh(x.ex);return `<button data-pm="${esc(x.m)}">${musImg(x.m)}<div class="mt"><b>${esc(cap(x.m))}</b>${c===null?'<span class="pc no">Primer dia fet</span>':`<span class="pc ${chDir(c)}">${chTxt(c)}</span>`}</div></button>`}).join('')}</div>`;
+  <div class="mus">${gs.map(x=>{const c=avgCh(x.ex);return `<button data-pm="${esc(x.m)}">${musImg(x.m)}<div class="mt"><b>${esc(cap(x.m))}</b>${c===null?'<span>Primer dia fet</span>':pill(c)}</div></button>`}).join('')}</div>`;
 }
 function drawProg(){document.querySelectorAll('#progBody svg.pl').forEach(v=>drawLine(v,progEx[v.dataset.i]))}
 /* p.k = sèrie triada (null = totes), p.at = dia triat */
@@ -683,12 +686,14 @@ const moName=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m-1,1).to
 const cellsOf=e=>e.s.map(t=>`<span class="cell"><b>${esc(t.r)}</b><small>${esc(fmt(t.w))} kg</small></span>`).join('');
 function renderHist(){
  const all=sorted().reverse();
+ $('#hTot').hidden=!all.length;
  if(!all.length){$('#hfil').innerHTML='';$('#hist').innerHTML='<div class="empty">Encara no hi ha cap sessió desada.</div>';return}
  const ms=[];for(const s of all)for(const e of s.ex){const m=muscleOf(e.n);if(!ms.some(x=>norm(x)===norm(m)))ms.push(m)}
  const order=allMus().map(m=>norm(m.m));ms.sort((a,b)=>(order.indexOf(norm(a))+1||99)-(order.indexOf(norm(b))+1||99));
  if(hFil&&!ms.some(m=>norm(m)===hFil))hFil='';
  $('#hfil').innerHTML=`<button data-f="" aria-pressed="${!hFil}">Tots</button>`+ms.map(m=>`<button data-f="${esc(norm(m))}" aria-pressed="${hFil===norm(m)}">${esc(m)}</button>`).join('');
  const l=hFil?all.filter(s=>s.ex.some(e=>norm(muscleOf(e.n))===hFil)):all;
+ $('#hTot').innerHTML=`<b>${l.length}</b><span>${l.length===1?'sessió':'sessions'} ${hFil?'amb '+esc(cap(ms.find(m=>norm(m)===hFil))):'en total'}</span>`;
  if(!openMo)openMo=new Set(l.length?[moKey(l[0].date)]:[]);
  const mos=[];for(const s of l){const k=moKey(s.date);let g=mos.find(x=>x.k===k);if(!g)mos.push(g={k,s:[]});g.s.push(s)}
  if(!mos.length){$('#hist').innerHTML='<div class="empty">Cap sessió amb aquest múscul.</div>';return}
