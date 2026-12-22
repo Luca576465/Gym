@@ -210,7 +210,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 #gall>div:last-child{position:relative;margin-top:14px}
 #gallV img,#gallV canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #gallV canvas{touch-action:pan-y;cursor:grab}
-#gallV img{padding:8% 10% 14%;transition:opacity .4s;filter:drop-shadow(0 18px 24px rgba(227,25,31,.45))}#gallV.r3d img{opacity:0}
+#gallV img{padding:8% 10% 14%;transition:opacity .4s;filter:drop-shadow(0 18px 24px rgba(227,25,31,.45))}#gallV.r3d img{opacity:0}#gallV:not(.r3d) canvas{opacity:0}
 #gall .gk{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
 #gall h2{font:800 34px/1.05 Archivo,sans-serif;margin:2px 0 6px}
 #gall p{margin:0 0 10px;color:var(--sub);font-size:15px}
@@ -616,13 +616,13 @@ async function gall3d(){
    const oc=new OrbitControls(cam,r.domElement);oc.enableZoom=false;oc.enablePan=false;oc.autoRotate=true;oc.autoRotateSpeed=1.2;oc.enableDamping=true;oc.minPolarAngle=oc.maxPolarAngle=Math.PI/2-0.1;oc.target.set(0,-0.05,0);
    r.domElement.style.touchAction='pan-y';
    const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
-   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.round(w*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;{const d=Math.max(4.6,1.3/(Math.tan(Math.PI/12)*cam.aspect));const v=cam.position.clone().sub(oc.target).setLength(d);cam.position.copy(oc.target).add(v)}cam.updateProjectionMatrix()}};
+   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(w&&h&&(r.domElement.width!==Math.floor(w*r.getPixelRatio())||r.domElement.height!==Math.floor(h*r.getPixelRatio()))){r.setSize(w,h,false);cam.aspect=w/h;{const d=Math.max(4.6,1.3/(Math.tan(Math.PI/12)*cam.aspect));const v=cam.position.clone().sub(oc.target).setLength(d);cam.position.copy(oc.target).add(v)}cam.updateProjectionMatrix()}};
    r.setAnimationLoop(()=>{if($('#s-gall').hidden||document.hidden||!gall3.obj)return;size();tick();oc.update();r.render(sc,cam)});
    gall3={...gall3,look,T,sc,ld,box,cache:{},loading:false};
   }
   const l=gall3.want;if(gall3.l===l)return;gall3.l=l;
   let o=gall3.cache[l];
-  if(!o){const g=await gall3.ld.loadAsync('gall/gall-'+l+'.glb');o=g.scene;
+  if(!o){let g;try{g=await gall3.ld.loadAsync('gall/gall-'+l+'.glb')}catch(e){/* sense model d'aquest nivell: es veu la seva imatge */if(gall3.l===l){gall3.l=0;gall3.box.classList.remove('r3d')}return}o=g.scene;
    const b=new gall3.T.Box3().setFromObject(o),c=b.getCenter(new gall3.T.Vector3()),h=b.max.y-b.min.y;
    o.position.sub(c);const p=new gall3.T.Group();p.add(o);p.scale.setScalar(2/h);o=gall3.cache[l]=p}
   if(gall3.l!==l)return;
